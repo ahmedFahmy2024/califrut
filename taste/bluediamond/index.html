@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taste · Blue Diamond Ingredients</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap">
+<style>
+  :root { --canvas: #e9e9ec; --canvas-ink: #6e6e73; }
+  :root {
+    --taste-ground: #ffffff;
+    --taste-sand: #efe2bd;
+    --taste-brand: #0033a1;
+    --taste-ink: #000000;
+    --taste-line: #f1f3f6;
+    --taste-sans: Montserrat, system-ui, sans-serif;
+    --taste-radius: 26px;
+    --taste-pill: 999px;
+    --taste-ease: 300ms ease;
+  }
+</style>
+<script src="canvas.js"></script>
+</head>
+<body>
+<!--
+TASTE · Blue Diamond Ingredients
+Source:   https://www.bluediamond.com/ingredients/ · captured 2026-12-16 at 1440 px and phone width. source.png is the reference: not committed, remove it before sharing
+Feels:    open, high-key agricultural showcase; pure white ground, cobalt-blue headings, warm sand strip, circular overhead ingredient portraits
+Rules:    - Pure white #ffffff ground with warm sand #efe2bd utility accents and cobalt #0033a1 headings and pills
+          - Single sans Montserrat: display 57.6/1.3 at 700, section 36/1.3 at 700, body 17/1.6 at 400
+          - Product forms sit in a 4-column centred grid of circular bowls with bold 2-line captions beneath
+          - Buyer-segment cards pair a 26px-radius photo with left-aligned copy at 86% container width
+          - Pill buttons (999px radius) transition background and colour in 300ms ease; minimal hairline borders
+Swaps:    Montserrat used throughout (open licence; Cenzo Flare display omitted where Montserrat leads)
+Avoid:    cluttered chrome, heavy dark panels, tiny thumbnails, multi-colour badges on product forms
+-->
+
+<template id="source" data-name="Source · first screen, 1440 × 900, bluediamond.com/ingredients" data-w="720">
+  <style>:host{display:block;background:var(--taste-ground)} img{display:block;width:100%;height:auto}</style>
+  <img src="source.png" alt="First screen of bluediamond.com/ingredients showing overhead ingredient bowls and cobalt headline">
+</template>
+
+<template id="palette" data-name="Palette · pure white, warm sand and cobalt blue" data-w="640">
+  <style>
+    :host{display:block;background:var(--taste-ground);color:var(--taste-ink);font:400 13px/19px var(--taste-sans)}
+    .wrap{padding:28px}.strip{display:flex;height:112px;border:1px solid var(--taste-line);border-radius:12px;overflow:hidden}
+    .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+    i{display:block;width:24px;height:24px;border-radius:50%;margin-bottom:6px;border:1px solid #d9dce2}
+    b{font-weight:700}
+  </style>
+  <div class="wrap">
+    <div class="strip"><div style="flex:74;background:#ffffff"></div><div style="flex:14;background:#efe2bd"></div><div style="flex:9;background:#0033a1"></div><div style="flex:3;background:#000000"></div></div>
+    <div class="keys">
+      <div><i style="background:#ffffff"></i><b>#ffffff</b><br>ground · open canvas</div>
+      <div><i style="background:#efe2bd"></i><b>#efe2bd</b><br>sand · top bar, footer</div>
+      <div><i style="background:#0033a1"></i><b>#0033a1</b><br>brand · headings, pills</div>
+      <div><i style="background:#000000"></i><b>#000000</b><br>ink · body copy</div>
+    </div>
+  </div>
+</template>
+
+<template id="fonts" data-name="Fonts · Montserrat geometric sans" data-w="640">
+  <style>
+    :host{display:block;background:var(--taste-ground);color:var(--taste-ink);font-family:var(--taste-sans)}
+    .wrap{padding:28px}.aa{font-size:96px;line-height:1;font-weight:700;color:var(--taste-brand)}
+    .set{font-size:15px;line-height:24px;margin:14px 0 18px}
+    .w{border-top:1px solid var(--taste-line);padding:10px 0;font-size:18px;line-height:26px}
+    small{display:block;font:400 12px/18px var(--taste-sans);color:#555}
+  </style>
+  <div class="wrap">
+    <div class="aa">Aa</div>
+    <div class="set">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</div>
+    <div class="w" style="font-weight:700">Whole, Sliced &amp; Diced<small>700 · display headings, product form titles, buttons</small></div>
+    <div class="w" style="font-weight:500">Global Ingredient Supply<small>500 · top navigation, utility links</small></div>
+    <div class="w" style="font-weight:400">Cut formats tailored for dairy, bakery and beverage lines.<small>400 · body copy · Montserrat (open licence)</small></div>
+  </div>
+</template>
+
+<template id="type-scale" data-name="Type scale · display heading to utility link" data-w="700">
+  <style>
+    :host{display:block;background:var(--taste-ground);color:var(--taste-ink);font-family:var(--taste-sans)}
+    .row{display:grid;grid-template-columns:1fr 200px;gap:20px;align-items:center;padding:13px 28px;border-top:1px solid var(--taste-line)}
+    .row:first-child{border:0;padding-top:24px}.row:last-child{padding-bottom:24px}
+    .l{font:400 12px/17px var(--taste-sans);color:#555}
+  </style>
+  <div class="row"><span style="font:700 44px/54px var(--taste-sans);color:var(--taste-brand)">Global Trade Partner</span><span class="l">h2 · 700 · 57.6/1.3 (scaled)</span></div>
+  <div class="row"><span style="font:700 32px/42px var(--taste-sans);color:var(--taste-brand)">Wholesale Cut Formats</span><span class="l">h3 · 700 · 36/1.3 · 0</span></div>
+  <div class="row"><span style="font:700 22px/29px var(--taste-sans)">Food &amp; Beverage Brands</span><span class="l">h4 · 700 · 28.8/1.3 · 0</span></div>
+  <div class="row"><span style="font:400 17px/27px var(--taste-sans)">Uniform cuts calibrated for automated filling lines.</span><span class="l">body · 400 · 17/1.6 · 0</span></div>
+  <div class="row"><span style="font:500 14px/22px var(--taste-sans)">Wholesale Ingredients</span><span class="l">utility · 500 · 14/1.6 · 0</span></div>
+</template>
+
+<template id="signature" data-name="Signature · four-column visual cut portfolio" data-w="860">
+  <style>
+    :host{display:block;background:var(--taste-ground);color:var(--taste-ink);font-family:var(--taste-sans);padding:34px;text-align:center}
+    h3{margin:0 0 8px;font:700 30px/38px var(--taste-sans);color:var(--taste-brand)}
+    p{margin:0 auto 28px;max-width:560px;font:400 15px/24px var(--taste-sans)}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+    .item{display:flex;flex-direction:column;align-items:center;gap:12px}
+    .bowl{width:124px;height:124px;border-radius:50%;border:6px solid #f1f3f6;display:grid;place-items:center;background:#faf8f2;transition:transform var(--taste-ease)}
+    .item:hover .bowl{transform:translateY(-3px)}
+    .name{font:700 16px/21px var(--taste-sans);color:var(--taste-brand)}
+    @media (prefers-reduced-motion:reduce){.bowl{transition:none}.item:hover .bowl{transform:none}}
+  </style>
+  <h3>Wholesale Fruit Cut Portfolio</h3>
+  <p>One orchard harvest prepared across industrial and commercial cuts for smooth production.</p>
+  <div class="grid">
+    <div class="item">
+      <div class="bowl"><svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true"><circle cx="32" cy="34" r="14" fill="#c83e3b"/><circle cx="54" cy="36" r="13" fill="#d94d48"/><circle cx="42" cy="54" r="14" fill="#b73230"/></svg></div>
+      <div class="name">Whole Calibrated</div>
+    </div>
+    <div class="item">
+      <div class="bowl"><svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true"><path d="M18 46a24 24 0 0 1 48 0z" fill="#d94d48"/><path d="M26 46a16 16 0 0 1 32 0z" fill="#f29b98"/></svg></div>
+      <div class="name">Halves &amp; Quarters</div>
+    </div>
+    <div class="item">
+      <div class="bowl"><svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true"><rect x="20" y="22" width="18" height="18" rx="3" fill="#e69d2c"/><rect x="44" y="22" width="18" height="18" rx="3" fill="#f0b243"/><rect x="20" y="46" width="18" height="18" rx="3" fill="#d9891e"/><rect x="44" y="46" width="18" height="18" rx="3" fill="#e69d2c"/></svg></div>
+      <div class="name">Uniform Dices</div>
+    </div>
+    <div class="item">
+      <div class="bowl"><svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="28" fill="#e87e24"/><path d="M24 44c8-6 28-6 36 0" stroke="#f7b267" stroke-width="5" stroke-linecap="round" fill="none"/></svg></div>
+      <div class="name">Smooth Purée</div>
+    </div>
+  </div>
+</template>
+
+<template id="pill-cta" data-name="Component · pill button, rest and hover" data-w="420">
+  <style>
+    :host{display:block;background:var(--taste-ground);padding:28px;font-family:var(--taste-sans);text-align:center}
+    button{padding:12px 32px;border:0;border-radius:var(--taste-pill);background:var(--taste-brand);color:#fff;font:700 14px/20px var(--taste-sans);cursor:pointer;transition:background-color var(--taste-ease)}
+    button:hover{background:#002370}
+    button:focus-visible{outline:2px solid var(--taste-brand);outline-offset:3px}
+    @media (prefers-reduced-motion:reduce){button{transition:none}}
+  </style>
+  <button type="button">Explore cut formats</button>
+</template>
+
+<template id="application" data-name="Application · buyer-segment split card" data-w="620">
+  <style>
+    :host{display:block;background:var(--taste-ground);padding:28px;font-family:var(--taste-sans)}
+    .card{display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:center}
+    .art{height:150px;border-radius:var(--taste-radius);background:linear-gradient(135deg,#efe2bd,#d9c793);display:grid;place-items:center}
+    h4{margin:0 0 8px;font:700 20px/26px var(--taste-sans);color:var(--taste-ink)}
+    p{margin:0;font:400 14px/22px var(--taste-sans);color:#333}
+  </style>
+  <div class="card">
+    <div class="art"><svg width="88" height="64" viewBox="0 0 88 64" aria-hidden="true"><rect x="8" y="16" width="72" height="36" rx="6" fill="#0033a1" opacity=".16"/><rect x="18" y="24" width="22" height="20" rx="3" fill="#0033a1"/><rect x="46" y="24" width="24" height="8" rx="3" fill="#0033a1" opacity=".6"/><rect x="46" y="36" width="16" height="8" rx="3" fill="#0033a1" opacity=".4"/></svg></div>
+    <div>
+      <h4>Food &amp; Beverage Manufacturers</h4>
+      <p>Calibrated IQF dices, slices and purées ready for industrial dairy, bakery, jam and beverage blending.</p>
+    </div>
+  </div>
+</template>
+</body>
+</html>

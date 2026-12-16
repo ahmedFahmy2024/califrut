@@ -1,0 +1,90 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"useRootPaddingAwareAlignments": false,
+		"layout": { "contentSize": "760px", "wideSize": "1220px" },
+		"color": {
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"defaultDuotone": false,
+			"palette": [
+				{ "slug": "ground", "name": "Alabaster ground", "color": "#f8f7f3" },
+				{ "slug": "surface", "name": "White surface", "color": "#ffffff" },
+				{ "slug": "tint", "name": "Sage tint", "color": "#edf3ee" },
+				{ "slug": "warm", "name": "Warm band", "color": "#f2efe6" },
+				{ "slug": "forest", "name": "Orchard forest", "color": "#1e4d33" },
+				{ "slug": "forest-deep", "name": "Deep canopy", "color": "#152d20" },
+				{ "slug": "leaf", "name": "Logo leaf", "color": "#2c6d07" },
+				{ "slug": "lime", "name": "Logo lime (dark surfaces only)", "color": "#dde41f" },
+				{ "slug": "crimson", "name": "Harvest crimson", "color": "#a82436" },
+				{ "slug": "ink", "name": "Charcoal ink", "color": "#18231c" },
+				{ "slug": "ink-muted", "name": "Muted ink", "color": "#4b5b51" }
+			]
+		},
+		"typography": {
+			"defaultFontSizes": false,
+			"fluid": false,
+			"fontFamilies": [
+				{ "slug": "display", "name": "Fraunces", "fontFamily": "Fraunces, Georgia, serif" },
+				{ "slug": "sans", "name": "Lato", "fontFamily": "Lato, system-ui, -apple-system, sans-serif" },
+				{ "slug": "mono", "name": "IBM Plex Mono", "fontFamily": "\"IBM Plex Mono\", ui-monospace, monospace" }
+			],
+			"fontSizes": [
+				{ "slug": "small", "name": "Small", "size": "0.875rem" },
+				{ "slug": "body", "name": "Body", "size": "1rem" },
+				{ "slug": "lead", "name": "Lead", "size": "1.125rem" },
+				{ "slug": "subhead", "name": "Heading 3", "size": "1.25rem" },
+				{ "slug": "section", "name": "Heading 2", "size": "clamp(1.5rem, 2.4vw, 2rem)" },
+				{ "slug": "title", "name": "Heading 1", "size": "clamp(1.875rem, 3.2vw, 2.625rem)" },
+				{ "slug": "hero", "name": "Hero", "size": "clamp(2.125rem, 4.2vw, 3.375rem)" }
+			]
+		},
+		"spacing": {
+			"defaultSpacingSizes": false,
+			"spacingSizes": [
+				{ "slug": "20", "name": "8", "size": "8px" },
+				{ "slug": "30", "name": "16", "size": "16px" },
+				{ "slug": "40", "name": "24", "size": "24px" },
+				{ "slug": "50", "name": "32", "size": "32px" },
+				{ "slug": "60", "name": "48", "size": "48px" },
+				{ "slug": "70", "name": "64", "size": "64px" },
+				{ "slug": "80", "name": "88", "size": "88px" }
+			]
+		}
+	},
+	"styles": {
+		"color": { "background": "var(--wp--preset--color--ground)", "text": "var(--wp--preset--color--ink)" },
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--sans)",
+			"fontSize": "var(--wp--preset--font-size--body)",
+			"lineHeight": "1.6"
+		},
+		"spacing": { "blockGap": "0px" },
+		"elements": {
+			"heading": {
+				"color": { "text": "var(--wp--preset--color--forest-deep)" },
+				"typography": { "fontFamily": "var(--wp--preset--font-family--display)", "fontWeight": "600", "lineHeight": "1.18", "letterSpacing": "-0.015em" }
+			},
+			"h1": { "typography": { "fontSize": "var(--wp--preset--font-size--title)", "lineHeight": "1.12", "letterSpacing": "-0.02em" } },
+			"h2": { "typography": { "fontSize": "var(--wp--preset--font-size--section)" } },
+			"h3": { "typography": { "fontSize": "var(--wp--preset--font-size--subhead)", "letterSpacing": "0" } },
+			"link": { "color": { "text": "var(--wp--preset--color--forest)" }, ":hover": { "color": { "text": "var(--wp--preset--color--leaf)" } } },
+			"button": {
+				"border": { "radius": "6px", "width": "2px", "style": "solid", "color": "var(--wp--preset--color--forest)" },
+				"color": { "background": "var(--wp--preset--color--forest)", "text": "#ffffff" },
+				"spacing": { "padding": { "top": "11px", "right": "20px", "bottom": "11px", "left": "20px" } },
+				"typography": { "fontFamily": "var(--wp--preset--font-family--sans)", "fontSize": "15px", "fontWeight": "700", "lineHeight": "1.3", "textDecoration": "none" },
+				":hover": { "color": { "background": "#173d28", "text": "#ffffff" } }
+			}
+		}
+	},
+	"customTemplates": [
+		{ "name": "page-sections", "title": "Full-width sections (no title)", "postTypes": [ "page" ] }
+	],
+	"templateParts": [
+		{ "name": "header", "title": "Header", "area": "header" },
+		{ "name": "footer", "title": "Footer", "area": "footer" }
+	]
+}

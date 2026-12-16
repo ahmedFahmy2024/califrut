@@ -1,0 +1,2583 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Califrut — Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  /* ==========================================================================
+     CALIFRUT DESIGN TOKENS
+     Califrut Egypt for Food Industry — "Quality Food Products"
+     ========================================================================== */
+  :root {
+    /* Surfaces & Neutrals */
+    --cf-ground: #f8f7f3;            /* Warm alabaster paper; agricultural warmth without cold grey */
+    --cf-surface: #ffffff;           /* Crisp card, table and form surface */
+    --cf-surface-tint: #edf3ee;      /* Heritage pale sage panel from Califrut product sheets */
+    --cf-surface-warm: #f2efe6;      /* Subtle alternating band for rhythm */
+
+    /* Brand Greens (rooted in Califrut logo & product sheets) */
+    --cf-forest: #1e4d33;            /* Primary action & heading green (9.7:1 AAA with white) */
+    --cf-forest-hover: #173d28;      /* Primary hover state */
+    --cf-forest-deep: #152d20;       /* Deep canopy ground for hero scrims & footer (13.6:1 AAA) */
+    --cf-leaf: #2c6d07;              /* Logo leaf green tuned for WCAG AA text on white (6.4:1 AA) */
+    --cf-leaf-bright: #5c9a06;       /* Decorative bar & icon green from logo foliage */
+    --cf-lime: #dde41f;              /* Logo lime highlight (<2% of UI, ONLY on dark #152d20, 10.6:1 AAA) */
+
+    /* Semantic Accents */
+    --cf-harvest-now: #a82436;       /* Current-month & error crimson (7.1:1 AAA on white) */
+    --cf-harvest-soft: #fbecee;      /* Soft error / alert surface */
+    --cf-client-bg: #fff6db;         /* Visible [NEEDS CLIENT] marker background */
+    --cf-client-ink: #5c3d00;        /* [NEEDS CLIENT] marker text (9.2:1 AAA) */
+    --cf-client-border: #d9a426;
+
+    /* Ink & Borders */
+    --cf-ink: #18231c;               /* Near-black forest charcoal echoing logo lettering (15.1:1 on ground) */
+    --cf-ink-muted: #4b5b51;         /* Secondary copy & labels (6.3:1 AA on ground) */
+    --cf-ink-on-dark: #f4f7f4;       /* Primary text on deep forest (13.6:1 AAA) */
+    --cf-ink-on-dark-muted: #bdd0c3; /* Muted text on deep forest (9.1:1 AAA) */
+    --cf-border: #d6dfd8;            /* 1px structural hairline */
+    --cf-border-strong: #7b9383;     /* 3:1+ non-text control border */
+
+    /* Typography */
+    --cf-font-display: 'Fraunces', Georgia, serif;
+    --cf-font-sans: 'Lato', system-ui, -apple-system, sans-serif;
+    --cf-font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+    /* Type Scale */
+    --cf-text-hero: clamp(2.125rem, 4.2vw, 3.375rem);
+    --cf-text-h1: clamp(1.875rem, 3.2vw, 2.625rem);
+    --cf-text-h2: clamp(1.5rem, 2.4vw, 2rem);
+    --cf-text-h3: 1.25rem;
+    --cf-text-lead: 1.125rem;
+    --cf-text-body: 1rem;
+    --cf-text-sm: 0.875rem;
+    --cf-text-xs: 0.75rem;
+
+    /* Spacing Scale (4px base) */
+    --cf-space-1: 4px;
+    --cf-space-2: 8px;
+    --cf-space-3: 12px;
+    --cf-space-4: 16px;
+    --cf-space-5: 24px;
+    --cf-space-6: 32px;
+    --cf-space-7: 48px;
+    --cf-space-8: 64px;
+    --cf-space-9: 88px;
+
+    /* Radius */
+    --cf-radius-sm: 6px;
+    --cf-radius-md: 12px;
+    --cf-radius-lg: 20px;
+    --cf-radius-pill: 999px;
+
+    /* Elevation */
+    --cf-shadow-sm: 0 1px 2px rgba(21, 45, 32, 0.06);
+    --cf-shadow-md: 0 8px 24px rgba(21, 45, 32, 0.08);
+    --cf-shadow-lg: 0 16px 40px rgba(21, 45, 32, 0.16);
+
+    /* Motion */
+    --cf-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --cf-dur-fast: 150ms;
+    --cf-dur-base: 240ms;
+
+    /* Layout */
+    --cf-max: 1220px;
+    --cf-gutter: clamp(16px, 3vw, 32px);
+  }
+
+  /* ==========================================================================
+     RESET & BASE
+     ========================================================================== */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--cf-ground);
+    color: var(--cf-ink);
+    font: 400 var(--cf-text-body)/1.6 var(--cf-font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  img, svg { display: block; max-width: 100%; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  a { color: var(--cf-forest); text-underline-offset: 3px; }
+  a:hover { color: var(--cf-leaf); }
+
+  /* Focus styles: leaf green on light surfaces (6.4:1), lime on dark surfaces (10.6:1) */
+  :focus-visible {
+    outline: 3px solid var(--cf-leaf);
+    outline-offset: 2px;
+  }
+  .ds-banner :focus-visible,
+  .utility-bar :focus-visible,
+  .btn-dark-bar :focus-visible,
+  .site-footer :focus-visible,
+  .hero-preview :focus-visible,
+  .calendar-top :focus-visible {
+    outline: 3px solid var(--cf-lime);
+    outline-offset: 2px;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 8px;
+    z-index: 1000;
+    background: var(--cf-forest-deep);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: var(--cf-radius-sm);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .skip-link:focus { left: 16px; outline: 3px solid var(--cf-lime); }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .container {
+    width: 100%;
+    max-width: var(--cf-max);
+    margin-inline: auto;
+    padding-inline: var(--cf-gutter);
+  }
+
+  /* ==========================================================================
+     DESIGN SYSTEM DOC CHROME
+     ========================================================================== */
+  .ds-banner {
+    background: var(--cf-forest-deep);
+    color: var(--cf-ink-on-dark);
+    padding: var(--cf-space-6) 0;
+    border-bottom: 3px solid var(--cf-lime);
+  }
+  .ds-banner-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--cf-space-4);
+  }
+  .ds-kicker {
+    font: 700 var(--cf-text-xs)/1.4 var(--cf-font-sans);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cf-lime);
+    margin: 0 0 var(--cf-space-2);
+  }
+  .ds-banner h1 {
+    font: 600 var(--cf-text-h1)/1.12 var(--cf-font-display);
+    margin: 0 0 var(--cf-space-2);
+    letter-spacing: -0.02em;
+  }
+  .ds-banner p {
+    margin: 0;
+    max-width: 680px;
+    color: var(--cf-ink-on-dark-muted);
+    font-size: var(--cf-text-sm);
+  }
+  .ds-toc {
+    background: var(--cf-surface);
+    border-bottom: 1px solid var(--cf-border);
+    position: sticky;
+    top: 0;
+    z-index: 60;
+  }
+  .ds-toc-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 6px;
+    padding: 10px 0;
+    margin: 0;
+    list-style: none;
+  }
+  .ds-toc-list a {
+    display: inline-block;
+    white-space: nowrap;
+    padding: 5px 10px;
+    border-radius: var(--cf-radius-pill);
+    font: 700 var(--cf-text-xs)/1.3 var(--cf-font-sans);
+    text-decoration: none;
+    color: var(--cf-ink-muted);
+    transition: background var(--cf-dur-fast) var(--cf-ease), color var(--cf-dur-fast) var(--cf-ease);
+  }
+  .ds-toc-list a:hover {
+    background: var(--cf-surface-tint);
+    color: var(--cf-forest);
+  }
+
+  .ds-section {
+    padding: var(--cf-space-8) 0;
+    border-bottom: 1px solid var(--cf-border);
+    scroll-margin-top: 76px;
+  }
+  .ds-section--tint { background: var(--cf-surface-warm); }
+  .ds-section--white { background: var(--cf-surface); }
+  .ds-section-head {
+    margin-bottom: var(--cf-space-6);
+    max-width: 800px;
+  }
+  .eyebrow {
+    display: inline-block;
+    font: 700 var(--cf-text-xs)/1.4 var(--cf-font-sans);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cf-leaf);
+    margin: 0 0 var(--cf-space-2);
+  }
+  .ds-section-head h2 {
+    font: 600 var(--cf-text-h2)/1.18 var(--cf-font-display);
+    margin: 0 0 var(--cf-space-2);
+    letter-spacing: -0.015em;
+    color: var(--cf-forest-deep);
+  }
+  .ds-section-head p {
+    margin: 0;
+    color: var(--cf-ink-muted);
+  }
+
+  .client-marker {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 8px;
+    border-radius: var(--cf-radius-sm);
+    background: var(--cf-client-bg);
+    color: var(--cf-client-ink);
+    border: 1px solid var(--cf-client-border);
+    font: 700 0.78rem/1.4 var(--cf-font-mono);
+    vertical-align: middle;
+  }
+
+  .panel {
+    background: var(--cf-surface);
+    border: 1px solid var(--cf-border);
+    border-radius: var(--cf-radius-md);
+    padding: var(--cf-space-5);
+    box-shadow: var(--cf-shadow-sm);
+  }
+  .panel-title {
+    font: 700 var(--cf-text-sm)/1.4 var(--cf-font-sans);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--cf-ink-muted);
+    margin: 0 0 var(--cf-space-4);
+  }
+
+  /* ==========================================================================
+     1. FOUNDATIONS
+     ========================================================================== */
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: var(--cf-space-4);
+  }
+  .swatch {
+    background: var(--cf-surface);
+    border: 1px solid var(--cf-border);
+    border-radius: var(--cf-radius-md);
+    overflow: hidden;
+  }
+  .swatch-chip {
+    height: 76px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 10px 12px;
+    font: 500 12px/1 var(--cf-font-mono);
+  }
+  .swatch-body { padding: 12px 14px; }
+  .swatch-name { font: 700 var(--cf-text-sm)/1.3 var(--cf-font-sans); margin: 0 0 2px; }
+  .swatch-token { font: 400 12px/1.4 var(--cf-font-mono); color: var(--cf-ink-muted); margin: 0 0 6px; }
+  .swatch-why { font-size: 13px; line-height: 1.45; color: var(--cf-ink-muted); margin: 0; }
+
+  .type-pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: var(--cf-space-5);
+    margin-bottom: var(--cf-space-5);
+  }
+  .specimen-aa { font-size: 64px; line-height: 1; color: var(--cf-forest); margin: 0 0 10px; }
+  .type-scale-list {
+    display: grid;
+    border: 1px solid var(--cf-border);
+    border-radius: var(--cf-radius-md);
+    background: var(--cf-surface);
+    overflow: hidden;
+  }
+  .type-scale-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 240px;
+    gap: var(--cf-space-4);
+    align-items: center;
+    padding: 16px 20px;
+    border-top: 1px solid var(--cf-border);
+  }
+  .type-scale-row:first-child { border-top: 0; }
+  .type-meta { font: 400 12px/1.5 var(--cf-font-mono); color: var(--cf-ink-muted); }
+
+  .tokens-3col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--cf-space-5);
+  }
+  .space-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+    font: 400 13px/1.3 var(--cf-font-mono);
+  }
+  .space-bar { height: 12px; background: var(--cf-forest); border-radius: 3px; flex-shrink: 0; }
+  .radius-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; }
+  .radius-box {
+    width: 92px; height: 64px;
+    background: var(--cf-surface-tint);
+    border: 2px solid var(--cf-forest);
+    display: grid; place-items: center;
+    font: 500 12px/1.2 var(--cf-font-mono);
+    color: var(--cf-forest-deep);
+    text-align: center;
+  }
+  .motion-demo { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+  .motion-pill {
+    padding: 10px 18px;
+    border-radius: var(--cf-radius-pill);
+    background: var(--cf-forest);
+    color: #fff;
+    border: 0;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    transition: transform var(--cf-dur-base) var(--cf-ease), background var(--cf-dur-fast) var(--cf-ease);
+  }
+  .motion-pill:hover { transform: translateY(-2px); background: var(--cf-forest-hover); }
+
+  /* ==========================================================================
+     2. LOGO USAGE & MINIMUM SIZE
+     ========================================================================== */
+  .logo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--cf-space-5);
+  }
+  .logo-card {
+    border: 1px solid var(--cf-border);
+    border-radius: var(--cf-radius-md);
+    overflow: hidden;
+    background: var(--cf-surface);
+  }
+  .logo-stage {
+    height: 190px;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .logo-stage--light { background: var(--cf-surface); }
+  .logo-stage--dark { background: var(--cf-forest-deep); }
+  .logo-stage--photo {
+    background:
+      linear-gradient(135deg, rgba(21, 45, 32, 0.45), rgba(21, 45, 32, 0.35)),
+      url("../client-requrement/temp-strawberry-backdrop.png") center / cover no-repeat;
+  }
+  .logo-clean {
+    filter: contrast(1.06) brightness(1.04);
+    mix-blend-mode: multiply;
+  }
+  .logo-img-light { height: 116px; width: auto; }
+  .logo-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    padding: 10px 18px;
+    border-radius: 14px;
+    box-shadow: var(--cf-shadow-md);
+  }
+  .logo-badge img { height: 92px; width: auto; }
+  .logo-caption {
+    padding: 14px 16px;
+    border-top: 1px solid var(--cf-border);
+    font-size: 13px;
+    color: var(--cf-ink-muted);
+  }
+  .logo-caption strong { color: var(--cf-ink); display: block; margin-bottom: 3px; }
+  .logo-minsize {
+    margin-top: var(--cf-space-5);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--cf-space-6);
+  }
+  .minsize-sample { display: flex; align-items: center; gap: 14px; }
+  .minsize-frame {
+    border: 1px dashed var(--cf-border-strong);
+    padding: 8px 12px;
+    border-radius: var(--cf-radius-sm);
+    background: #fff;
+  }
+
+  /* ==========================================================================
+     3. SITE HEADER & MOBILE MENU
+     ========================================================================== */
+  .site-header-wrap {
+    border: 1px solid var(--cf-border);
+    border-radius: var(--cf-radius-md);
+    overflow: hidden;
+    box-shadow: var(--cf-shadow-sm);
+    background: var(--cf-surface);
+  }
+  .utility-bar {
+    background: var(--cf-forest-deep);
+    color: var(--cf-ink-on-dark);
+    font-size: 13px;
+    padding: 8px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .utility-bar a { color: var(--cf-ink-on-dark); text-decoration: none; }
+  .utility-bar a:hover { color: var(--cf-lime); text-decoration: underline; }
+  .site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 20px;
+    background: var(--cf-surface);
+    border-bottom: 1px solid var(--cf-border);
+  }
+  .brand-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--cf-ink);
+  }
+  .brand-lockup img { height: 50px; width: auto; }
+  .brand-lockup-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+  .brand-lockup-name { font: 700 17px/1.1 var(--cf-font-display); color: var(--cf-forest-deep); }
+  .brand-lockup-tag { font: 700 10px/1.2 var(--cf-font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--cf-ink-muted); }
+  .site-nav { display: flex; align-items: center; gap: 6px; }
+  .site-nav a {
+    padding: 8px 12px;
+    border-radius: var(--cf-radius-sm);
+    font: 700 15px/1.2 var(--cf-font-sans);
+    color: var(--cf-ink);
+    text-decoration: none;
+    transition: background var(--cf-dur-fast) var(--cf-ease), color var(--cf-dur-fast) var(--cf-ease);
+  }
+  .site-nav a:hover, .site-nav a[aria-current="page"] {
+    background: var(--cf-surface-tint);
+    color: var(--cf-forest);
+  }
+  .header-actions { display: flex; align-items: center; gap: 10px; }
+  .menu-toggle {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: var(--cf-radius-sm);
+    border: 1.5px solid var(--cf-forest);
+    background: var(--cf-surface);
+    color: var(--cf-forest);
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .mobile-drawer {
+    display: none;
+    background: var(--cf-surface);
+    border-top: 1px solid var(--cf-border);
+    padding: 16px 20px 20px;
+  }
+  .mobile-drawer.is-open { display: block; }
+  .mobile-drawer ul {
+    list-style: none;
+    margin: 0 0 14px;
+    padding: 0;
+    display: grid;
+    gap: 4px;
+  }
+  /* Scoped strictly to ul links so the primary CTA button retains white-on-forest AAA contrast */
+  .mobile-drawer ul a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: var(--cf-radius-sm);
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--cf-ink);
+  }
+  .mobile-drawer ul a:hover { background: var(--cf-surface-tint); color: var(--cf-forest); }
+
+  /* ==========================================================================
+     4. BUTTONS
+     ========================================================================== */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: var(--cf-radius-sm);
+    font: 700 15px/1.2 var(--cf-font-sans);
+    text-decoration: none;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: background var(--cf-dur-fast) var(--cf-ease), color var(--cf-dur-fast) var(--cf-ease), border-color var(--cf-dur-fast) var(--cf-ease), transform var(--cf-dur-fast) var(--cf-ease);
+  }
+  .btn--sm { padding: 8px 14px; font-size: 14px; }
+  .btn--primary {
+    background: var(--cf-forest);
+    color: #ffffff;
+    border-color: var(--cf-forest);
+  }
+  .btn--primary:hover:not(:disabled), .btn--primary.is-hover {
+    background: var(--cf-forest-hover);
+    border-color: var(--cf-forest-hover);
+    color: #ffffff;
+    transform: translateY(-1px);
+  }
+  .btn--primary:active:not(:disabled), .btn--primary.is-active {
+    background: var(--cf-forest-deep);
+    color: #ffffff;
+    transform: translateY(0);
+  }
+  .btn--secondary {
+    background: var(--cf-surface);
+    color: var(--cf-forest);
+    border-color: var(--cf-forest);
+  }
+  .btn--secondary:hover:not(:disabled), .btn--secondary.is-hover {
+    background: var(--cf-surface-tint);
+    color: var(--cf-forest-deep);
+  }
+  .btn--secondary:active:not(:disabled), .btn--secondary.is-active {
+    background: #dce8de;
+    color: var(--cf-forest-deep);
+  }
+  .btn--ghost {
+    background: transparent;
+    color: var(--cf-forest);
+    border-color: transparent;
+    padding-inline: 10px;
+  }
+  .btn--ghost:hover:not(:disabled) { background: var(--cf-surface-tint); }
+  .btn--on-dark {
+    background: var(--cf-lime);
+    color: var(--cf-forest-deep);
+    border-color: var(--cf-lime);
+  }
+  .btn--on-dark:hover:not(:disabled), .btn--on-dark.is-hover {
+    background: #ebef4b;
+    border-color: #ebef4b;
+    color: var(--cf-forest-deep);
+    transform: translateY(-1px);
+  }
+  .btn--on-dark:active:not(:disabled), .btn--on-dark.is-active {
+    background: #c5cb16;
+    border-color: #c5cb16;
+    color: var(--cf-forest-deep);
+    transform: translateY(0);
+  }
+  .btn--outline-dark {
+    background: transparent;
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.65);
+  }
+  .btn--outline-dark:hover:not(:disabled), .btn--outline-dark.is-hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: #ffffff;
+    color: #ffffff;
+  }
+  .btn--outline-dark:active:not(:disabled), .btn--outline-dark.is-active {
+    background: rgba(255, 255, 255, 0.24);
+    border-color: #ffffff;
+    color: #ffffff;
+  }
+  .btn.is-focus { outline: 3px solid var(--cf-leaf); outline-offset: 2px; }
+  .btn-dark-bar .btn.is-focus { outline: 3px solid var(--cf-lime); outline-offset: 2px; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+  .btn-matrix { display: grid; gap: var(--cf-space-4); }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn-dark-bar {
+    background: var(--cf-forest-deep);
+    padding: 18px 20px;
+    border-radius: var(--cf-radius-md);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+
+  /* ==========================================================================
+     5. PRODUCT CARDS
+     ========================================================================== */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: var(--cf-space-5);
+  }
+  .product-card {
+    background: var(--cf-surface);
+    border: 1px solid var(--cf-border);
+    border-radius: var(--cf-radius-md);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform var(--cf-dur-base) var(--cf-ease), box-shadow var(--cf-dur-base) var(--cf-ease), border-color var(--cf-dur-fast) var(--cf-ease);
+  }
+  .product-card:hover, .product-card.is-hover {
+    transform: translateY(-3px);
+    box-shadow: var(--cf-shadow-md);
+    border-color: var(--cf-border-strong);
+  }
+  .product-card:focus-within {
+    border-color: var(--cf-forest);
+    box-shadow: 0 0 0 2px rgba(30, 77, 51, 0.16);
+  }
+  .product-media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: #ffffff;
+    border-bottom: 1px solid var(--cf-border);
+  }
+  .product-media img {
+    width: 92%;
+    height: 92%;
+    object-fit: contain;
+  }
+  .product-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 4px 10px;
+    border-radius: var(--cf-radius-pill);
+    background: var(--cf-forest-deep);
+    color: #fff;
+    font: 700 12px/1.2 var(--cf-font-sans);
+    z-index: 2;
+  }
+  .product-badge--now { background: var(--cf-harvest-now); }
+  .product-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+  .product-title { font: 600 22px/1.2 var(--cf-font-display); margin: 0; color: var(--cf-forest-deep); }
+  .product-meta {
+    margin: 0; padding: 0; list-style: none;
+    display: grid; gap: 5px;
+    font-size: 14px; color: var(--cf-ink-muted);
+  }
+  .product-meta strong { color: var(--cf-ink); }
+  .product-foot {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--cf-border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* ==========================================================================
+     6. FORMS & SIZES GRID
+     ========================================================================== */
+  .cuts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: var(--cf-space-4);
+  }
+  .cut-card {
+    background: var(--cf-surface);
+    border: 1.5px solid var(--cf-border);
+    border-radius: var(--cf-radius-md);
+    padding: 16px;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: border-color var(--cf-dur-fast) var(--cf-ease), background var(--cf-dur-fast) var(--cf-ease), transform var(--cf-dur-fast) var(--cf-ease);
+  }
+  button.cut-card:hover, .cut-card.is-hover { border-color: var(--cf-forest); transform: translateY(-2px); }
+  .cut-card[aria-pressed="true"] {
+    border-color: var(--cf-forest);
+    background: var(--cf-surface-tint);
+    box-shadow: 0 0 0 2px rgba(30, 77, 51, 0.16);
+  }
+  .cut-thumb {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: #fff;
+    border: 1px solid var(--cf-border);
+    display: grid; place-items: center;
+  }
+  .cut-name { font: 700 15px/1.25 var(--cf-font-sans); color: var(--cf-forest-deep); }
+  .cut-size { font: 400 13px/1.4 var(--cf-font-mono); color: var(--cf-ink-muted); font-variant-numeric: tabular-nums; }
+  .state-tag {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 2px 7px;
+    border-radius: var(--cf-radius-pill);
+    background: var(--cf-forest);
+    color: #fff;
+    font: 700 10px/1.3 var(--cf-font-mono);
+    text-transform: uppercase;
+  }
+
+  /* ==========================================================================
+     7. SPECIFICATION TABLE
+     ========================================================================== */
+  .quick-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    background: var(--cf-surface-tint);
+    border: 1px solid var(--cf-border);
+    border-radius: var(--cf-radius-md);
+    overflow: hidden;
+  }
+  .quick-fact {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--cf-border);
+    border-right: 1px solid var(--cf-border);
+  }
+  .quick-fact:nth-child(2n) { border-right: 0; }
+  .quick-fact:nth-last-child(-n+2) { border-bottom: 0; }
+  .quick-fact dt {
+    font: 700 11px/1.3 var(--cf-font-sans);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cf-leaf);
+    margin-bottom: 4px;
+  }
+  .quick-fact dd { margin: 0; font: 700 15px/1.4 var(--cf-font-sans); color: var(--cf-ink); }
+
+  .spec-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--cf-border);
+    border-radius: var(--cf-radius-md);
+    background: var(--cf-surface);
+  }
+  .spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+  }
+  .spec-table th, .spec-table td {
+    padding: 13px 18px;
+    text-align: left;
+    border-bottom: 1px solid var(--cf-border);
+    vertical-align: top;
+  }
+  .spec-table tr:last-child th, .spec-table tr:last-child td { border-bottom: 0; }
+  .spec-table th {
+    width: 30%;
+    background: var(--cf-surface-tint);
+    color: var(--cf-forest-deep);
+    font-weight: 700;
+  }
+
+  /* ==========================================================================
+     8. PACKAGING SELECTOR
+     ========================================================================== */
+  .pack-board {
+    background: var(--cf-surface);
+    border: 1px solid var(--cf-border);
+    border-radius: var(--cf-radius-lg);
+    padding: var(--cf-space-6);
+    box-shadow: var(--cf-shadow-sm);
+  }
+  .pack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+    align-items: end;
+    margin-bottom: var(--cf-space-5);
+  }
+  .pack-option {
+    background: var(--cf-ground);
+    border: 1.5px solid var(--cf-border);
+    border-radius: var(--cf-radius-md);
+    padding: 16px 12px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    text-align: center;
+    transition: border-color var(--cf-dur-fast) var(--cf-ease), background var(--cf-dur-fast) var(--cf-ease), transform var(--cf-dur-fast) var(--cf-ease);
+  }
+  .pack-option:hover { border-color: var(--cf-forest); transform: translateY(-2px); }
+  .pack-option[aria-pressed="true"] {
+    background: var(--cf-surface-tint);
+    border-color: var(--cf-forest);
+    box-shadow: 0 0 0 2px rgba(30, 77, 51, 0.18);
+  }
+  .pack-wt { font: 900 16px/1.2 var(--cf-font-sans); color: var(--cf-forest-deep); }
+  .pack-tier { font: 700 11px/1.3 var(--cf-font-sans); text-transform: uppercase; letter-spacing: 0.08em; color: var(--cf-ink-muted); }
+  .pack-detail {
+    background: var(--cf-surface-tint);
+    border: 1px solid var(--cf-border);
+    border-radius: var(--cf-radius-md);
+    padding: 18px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  /* ==========================================================================
+     9. 12-MONTH EGYPTIAN HARVEST CALENDAR (DYNAMIC & RESPONSIVE)
+     ========================================================================== */
+  .calendar-shell {
+    background: var(--cf-surface);
+    border: 1px solid var(--cf-border);
+    border-radius: var(--cf-radius-lg);
+    overflow: hidden;
+    box-shadow: var(--cf-shadow-md);
+  }
+  .calendar-top {
+    background: var(--cf-forest-deep);
+    color: var(--cf-ink-on-dark);
+    padding: 22px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .calendar-top h3 { font: 600 24px/1.2 var(--cf-font-display); margin: 0 0 4px; }
+  .calendar-top p { margin: 0; font-size: 14px; color: var(--cf-ink-on-dark-muted); max-width: 640px; }
+  .in-season-pills { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .season-pill {
+    padding: 5px 12px;
+    border-radius: var(--cf-radius-pill);
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #fff;
+    font: 700 13px/1.2 var(--cf-font-sans);
+  }
+  .season-pill--lime {
+    background: var(--cf-lime);
+    color: var(--cf-forest-deep);
+    border-color: var(--cf-lime);
+  }
+  .calendar-toolbar {
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--cf-border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    background: var(--cf-ground);
+  }
+  .filter-group { display: flex; flex-wrap: wrap; gap: 8px; }
+  .filter-chip {
+    padding: 7px 14px;
+    border-radius: var(--cf-radius-pill);
+    border: 1.5px solid var(--cf-forest);
+    background: var(--cf-surface);
+    color: var(--cf-forest);
+    font: 700 13px/1.2 var(--cf-font-sans);
+    cursor: pointer;
+    transition: background var(--cf-dur-fast) var(--cf-ease), color var(--cf-dur-fast) var(--cf-ease);
+  }
+  .filter-chip[aria-pressed="true"] { background: var(--cf-forest); color: #fff; }
+  .calendar-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--cf-ink-muted); }
+  .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+  .legend-dot { width: 16px; height: 10px; border-radius: 3px; display: inline-block; }
+
+  .cal-table-desktop {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .cal-table-desktop th, .cal-table-desktop td {
+    padding: 11px 6px;
+    border-bottom: 1px solid var(--cf-border);
+    text-align: center;
+  }
+  .cal-table-desktop thead th:first-child,
+  .cal-table-desktop tbody th[scope="row"] {
+    text-align: left;
+    padding-left: 24px;
+    width: 210px;
+    font-weight: 700;
+    color: var(--cf-forest-deep);
+  }
+  .cal-table-desktop td:last-child,
+  .cal-table-desktop th:last-child { padding-right: 18px; }
+  .cal-table-desktop thead th.is-current {
+    background: var(--cf-harvest-now);
+    color: #fff;
+  }
+  .cal-cell {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 34px;
+    height: 25px;
+    border-radius: 5px;
+    font: 700 11px/1 var(--cf-font-mono);
+    letter-spacing: 0.02em;
+  }
+  /* Darkened off-season ink (#4b5b51 on #eef1ee = 6.3:1 AA) */
+  .cal-cell--off { background: #eef1ee; color: #4b5b51; }
+  .cal-cell--main { background: var(--cf-forest); color: #ffffff; }
+  .cal-cell--peak { background: var(--cf-leaf); color: #ffffff; }
+  .cal-cell--ext { background: #cbe0cf; color: var(--cf-forest-deep); border: 1px solid #8cb095; }
+  /* Double high-contrast border on current month so crimson never touches dark green directly */
+  .cal-cell--now {
+    box-shadow: inset 0 0 0 2px #ffffff, 0 0 0 2px var(--cf-harvest-now);
+  }
+  .cal-table-desktop tr.is-hidden { display: none; }
+
+  /* Mobile harvest cards: fixed 12-month grid (Jan-Jun / Jul-Dec) for every fruit */
+  .cal-mobile-list {
+    display: none;
+    padding: 16px;
+    gap: 12px;
+  }
+  .cal-mobile-card {
+    border: 1px solid var(--cf-border);
+    border-radius: var(--cf-radius-md);
+    padding: 14px;
+    background: var(--cf-surface);
+  }
+  .cal-mobile-card.is-hidden { display: none; }
+  .cal-mobile-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .cal-mobile-months {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 5px;
+  }
+  .cal-m-chip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 2px;
+    border-radius: 5px;
+    font: 700 10px/1.2 var(--cf-font-mono);
+    text-align: center;
+  }
+  .cal-m-chip small { font-size: 9px; font-weight: 700; opacity: 0.95; }
+  .cal-foot {
+    padding: 16px 24px;
+    background: var(--cf-surface-tint);
+    border-top: 1px solid var(--cf-border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    font-size: 14px;
+  }
+
+  /* ==========================================================================
+     10. QUOTE FORM (RFQ)
+     ========================================================================== */
+  .rfq-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+    gap: var(--cf-space-6);
+    align-items: start;
+  }
+  .form-card {
+    background: var(--cf-surface);
+    border: 1px solid var(--cf-border);
+    border-radius: var(--cf-radius-lg);
+    padding: var(--cf-space-6);
+    box-shadow: var(--cf-shadow-sm);
+  }
+  .form-row-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--cf-space-4);
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: var(--cf-space-4);
+  }
+  .field label { font: 700 14px/1.3 var(--cf-font-sans); color: var(--cf-ink); }
+  .field input, .field select, .field textarea {
+    width: 100%;
+    padding: 11px 13px;
+    border-radius: var(--cf-radius-sm);
+    border: 1.5px solid var(--cf-border-strong);
+    background: var(--cf-surface);
+    font-size: 15px;
+    transition: border-color var(--cf-dur-fast) var(--cf-ease), box-shadow var(--cf-dur-fast) var(--cf-ease);
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    outline: 3px solid var(--cf-leaf);
+    outline-offset: 2px;
+    border-color: var(--cf-forest);
+  }
+  .field--error input, .field--error select {
+    border-color: var(--cf-harvest-now);
+    background: var(--cf-harvest-soft);
+  }
+  .field-hint { font-size: 13px; color: var(--cf-ink-muted); }
+  .field-err { font-size: 13px; font-weight: 700; color: var(--cf-harvest-now); display: none; }
+  .field--error .field-err { display: block; }
+  .extra-fruit-row {
+    background: var(--cf-surface-tint);
+    border: 1px solid var(--cf-border);
+    border-radius: var(--cf-radius-md);
+    padding: 14px;
+    margin-bottom: var(--cf-space-4);
+  }
+  .form-status {
+    margin-top: var(--cf-space-4);
+    padding: 14px 16px;
+    border-radius: var(--cf-radius-md);
+    font-weight: 700;
+    font-size: 14px;
+    display: none;
+  }
+  .form-status.is-success {
+    display: block;
+    background: var(--cf-surface-tint);
+    color: var(--cf-forest-deep);
+    border: 1.5px solid var(--cf-forest);
+  }
+  .form-status.is-error {
+    display: block;
+    background: var(--cf-harvest-soft);
+    color: var(--cf-harvest-now);
+    border: 1.5px solid var(--cf-harvest-now);
+  }
+
+  /* ==========================================================================
+     11. FOOTER
+     ========================================================================== */
+  .site-footer {
+    background: var(--cf-forest-deep);
+    color: var(--cf-ink-on-dark);
+    border-radius: var(--cf-radius-lg);
+    overflow: hidden;
+  }
+  .footer-inner {
+    padding: var(--cf-space-7) var(--cf-space-6);
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1.2fr;
+    gap: var(--cf-space-6);
+  }
+  .site-footer h3 {
+    font: 700 13px/1.3 var(--cf-font-sans);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cf-lime);
+    margin: 0 0 14px;
+  }
+  .site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .site-footer a { color: var(--cf-ink-on-dark); text-decoration: none; font-size: 15px; }
+  .site-footer a:hover { color: var(--cf-lime); text-decoration: underline; }
+  .footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 16px var(--cf-space-6);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--cf-ink-on-dark-muted);
+  }
+
+  /* ==========================================================================
+     12. HOME PAGE HERO PREVIEW & 13. COMPLETE STRAWBERRY PRODUCT PAGE
+     ========================================================================== */
+  .hero-preview {
+    position: relative;
+    border-radius: var(--cf-radius-lg);
+    overflow: hidden;
+    background: var(--cf-forest-deep);
+    color: #fff;
+    box-shadow: var(--cf-shadow-lg);
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    min-height: 460px;
+  }
+  .hero-scrim {
+    position: relative;
+    z-index: 2;
+    background: linear-gradient(95deg, #152d20 0%, #152d20 82%, rgba(21, 45, 32, 0.88) 100%);
+    padding: clamp(28px, 4.5vw, 60px) clamp(24px, 4vw, 52px);
+    display: flex;
+    align-items: center;
+  }
+  .hero-photo-pane {
+    position: relative;
+    min-height: 260px;
+    background: url("../client-requrement/temp-strawberry-backdrop.png") center / cover no-repeat;
+  }
+  .hero-photo-pane::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(21, 45, 32, 0.72) 0%, rgba(21, 45, 32, 0.08) 42%, rgba(21, 45, 32, 0.18) 100%);
+  }
+  .hero-content { max-width: 600px; }
+  .hero-content .ds-kicker {
+    font: 700 12px/1.4 var(--cf-font-sans);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cf-lime);
+    margin: 0 0 12px;
+  }
+  .hero-content h2 {
+    font: 600 var(--cf-text-hero)/1.08 var(--cf-font-display);
+    letter-spacing: -0.02em;
+    margin: 0 0 16px;
+    color: #ffffff;
+  }
+  .hero-lead {
+    font-size: var(--cf-text-lead);
+    line-height: 1.55;
+    color: var(--cf-ink-on-dark);
+    margin: 0 0 24px;
+  }
+  .hero-segments { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .hero-seg {
+    padding: 5px 12px;
+    border-radius: var(--cf-radius-pill);
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .product-page-shell {
+    background: var(--cf-surface);
+    border: 1px solid var(--cf-border);
+    border-radius: var(--cf-radius-lg);
+    padding: clamp(20px, 3vw, 40px);
+    box-shadow: var(--cf-shadow-md);
+  }
+  .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--cf-ink-muted);
+    margin-bottom: 20px;
+  }
+  .pdp-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    gap: var(--cf-space-6);
+    align-items: start;
+    margin-bottom: var(--cf-space-7);
+  }
+  .pdp-visual {
+    border-radius: var(--cf-radius-md);
+    overflow: hidden;
+    border: 1px solid var(--cf-border);
+    background: #ffffff;
+  }
+  .pdp-visual img {
+    width: 100%;
+    height: 300px;
+    object-fit: contain;
+    padding: 20px;
+    background: #ffffff;
+  }
+  .pdp-visual figcaption {
+    padding: 10px 14px;
+    font-size: 12px;
+    color: var(--cf-ink-muted);
+    background: var(--cf-ground);
+    border-top: 1px solid var(--cf-border);
+  }
+  .pdp-title {
+    font: 600 var(--cf-text-h1)/1.12 var(--cf-font-display);
+    margin: 0 0 12px;
+    color: var(--cf-forest-deep);
+  }
+  .pdp-subblock {
+    margin-top: var(--cf-space-7);
+    padding-top: var(--cf-space-6);
+    border-top: 1px solid var(--cf-border);
+  }
+  .pdp-subblock h3 {
+    font: 600 24px/1.2 var(--cf-font-display);
+    margin: 0 0 8px;
+    color: var(--cf-forest-deep);
+  }
+
+  /* ==========================================================================
+     RESPONSIVE (TABLET & PHONE)
+     ========================================================================== */
+  @media (max-width: 920px) {
+    .ds-toc-list { flex-wrap: nowrap; overflow-x: auto; }
+    .site-nav { display: none; }
+    .menu-toggle { display: inline-flex; }
+    .rfq-grid, .pdp-top, .footer-inner, .hero-preview { grid-template-columns: 1fr; }
+    .hero-photo-pane { order: -1; min-height: 220px; }
+    .hero-photo-pane::after {
+      background: linear-gradient(180deg, rgba(21, 45, 32, 0.08) 0%, rgba(21, 45, 32, 0.65) 100%);
+    }
+    .type-scale-row { grid-template-columns: 1fr; gap: 6px; }
+  }
+  @media (max-width: 780px) {
+    .cal-table-desktop { display: none; }
+    .cal-mobile-list { display: grid; }
+  }
+  @media (max-width: 680px) {
+    .ds-section { padding: var(--cf-space-7) 0; }
+    .quick-facts { grid-template-columns: 1fr; }
+    .quick-fact { border-right: 0; }
+    .quick-fact:nth-last-child(2) { border-bottom: 1px solid var(--cf-border); }
+    .form-row-2 { grid-template-columns: 1fr; }
+    .header-actions .btn--header-cta { display: none; }
+    .brand-lockup-text { display: none; }
+    .pack-board, .form-card { padding: 18px; }
+    .pdp-visual img { height: 220px; }
+  }
+
+  /* ==========================================================================
+     REDUCED MOTION
+     ========================================================================== */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      transition-duration: 0.001ms !important;
+      animation-duration: 0.001ms !important;
+    }
+    .btn:hover, .product-card:hover, .cut-card:hover, .pack-option:hover, .motion-pill:hover {
+      transform: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to design system content</a>
+
+<header class="ds-banner">
+  <div class="container ds-banner-inner">
+    <div>
+      <p class="ds-kicker">Califrut Egypt for Food Industry · Design System v2</p>
+      <h1>Califrut Design System</h1>
+      <p>Built for B2B importers, distributors, and food manufacturers sourcing Egyptian IQF frozen fruit. Text and focus states meet WCAG AA+, every interactive control works by keyboard, and unconfirmed company facts are visibly flagged.</p>
+    </div>
+    <div>
+      <span class="client-marker">[NEEDS CLIENT: see design/client-questions.md]</span>
+    </div>
+  </div>
+</header>
+
+<nav class="ds-toc" aria-label="Design system sections">
+  <div class="container">
+    <ul class="ds-toc-list">
+      <li><a href="#foundations">1. Foundations</a></li>
+      <li><a href="#logo">2. Logo Usage</a></li>
+      <li><a href="#header-nav">3. Header &amp; Mobile Menu</a></li>
+      <li><a href="#buttons">4. Buttons</a></li>
+      <li><a href="#product-cards">5. Product Cards</a></li>
+      <li><a href="#cuts-grid">6. Forms &amp; Sizes Grid</a></li>
+      <li><a href="#spec-table">7. Spec Table</a></li>
+      <li><a href="#packaging">8. Packaging Selector</a></li>
+      <li><a href="#harvest-calendar">9. Harvest Calendar</a></li>
+      <li><a href="#quote-form">10. Quote Form</a></li>
+      <li><a href="#footer">11. Footer</a></li>
+      <li><a href="#hero-preview">12. Home Hero</a></li>
+      <li><a href="#product-page">13. Strawberry Product Page</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main-content">
+
+  <!-- ======================================================================
+       1. FOUNDATIONS
+       ====================================================================== -->
+  <section id="foundations" class="ds-section">
+    <div class="container">
+      <div class="ds-section-head">
+        <span class="eyebrow">01 · Foundations</span>
+        <h2>Colour, Typography, Spacing, Radius &amp; Motion</h2>
+        <p>Rooted in Califrut's fixed leaf-green logo and existing Lato product sheets, elevated for international B2B export authority and verified WCAG AA+ contrast.</p>
+      </div>
+
+      <h3 class="panel-title">Colour System (CSS Custom Properties &amp; Verified Contrast Ratios)</h3>
+      <div class="swatch-grid" style="margin-bottom: var(--cf-space-6);">
+        <article class="swatch">
+          <div class="swatch-chip" style="background:#f8f7f3;color:#18231c;border-bottom:1px solid #d6dfd8"><span>#f8f7f3</span><span>15.1:1 AAA</span></div>
+          <div class="swatch-body">
+            <h4 class="swatch-name">Alabaster Ground</h4>
+            <p class="swatch-token">--cf-ground</p>
+            <p class="swatch-why">Warm agricultural paper tone; replaces sterile grey while keeping produce imagery vibrant.</p>
+          </div>
+        </article>
+        <article class="swatch">
+          <div class="swatch-chip" style="background:#edf3ee;color:#18231c;border-bottom:1px solid #d6dfd8"><span>#edf3ee</span><span>14.4:1 AAA</span></div>
+          <div class="swatch-body">
+            <h4 class="swatch-name">Califrut Sage Tint</h4>
+            <p class="swatch-token">--cf-surface-tint</p>
+            <p class="swatch-why">Carried directly from Califrut's product PDFs for quick-facts panels and spec table headers.</p>
+          </div>
+        </article>
+        <article class="swatch">
+          <div class="swatch-chip" style="background:#1e4d33;color:#ffffff"><span>#1e4d33</span><span>9.7:1 AAA</span></div>
+          <div class="swatch-body">
+            <h4 class="swatch-name">Orchard Forest</h4>
+            <p class="swatch-token">--cf-forest</p>
+            <p class="swatch-why">Deepened from PDF green #205d3c for crisp AAA white-text button contrast and primary CTAs.</p>
+          </div>
+        </article>
+        <article class="swatch">
+          <div class="swatch-chip" style="background:#152d20;color:#f4f7f4"><span>#152d20</span><span>13.6:1 AAA</span></div>
+          <div class="swatch-body">
+            <h4 class="swatch-name">Deep Canopy</h4>
+            <p class="swatch-token">--cf-forest-deep</p>
+            <p class="swatch-why">Evolved from #26372e; grounds the utility bar, hero panel, calendar header, and footer.</p>
+          </div>
+        </article>
+        <article class="swatch">
+          <div class="swatch-chip" style="background:#2c6d07;color:#ffffff"><span>#2c6d07</span><span>6.4:1 AA</span></div>
+          <div class="swatch-body">
+            <h4 class="swatch-name">Logo Leaf Green</h4>
+            <p class="swatch-token">--cf-leaf</p>
+            <p class="swatch-why">Tuned from logo foliage (#337f08) so eyebrows, peak-harvest bars, and light-surface focus rings pass AA.</p>
+          </div>
+        </article>
+        <article class="swatch">
+          <div class="swatch-chip" style="background:#152d20;color:#dde41f"><span>#dde41f on dark</span><span>10.6:1 AAA</span></div>
+          <div class="swatch-body">
+            <h4 class="swatch-name">Logo Lime Accent</h4>
+            <p class="swatch-token">--cf-lime</p>
+            <p class="swatch-why">Strictly &lt;2% of UI: dark-surface CTAs, dark focus rings, and current-month tags; never on white.</p>
+          </div>
+        </article>
+        <article class="swatch">
+          <div class="swatch-chip" style="background:#a82436;color:#ffffff"><span>#a82436</span><span>7.1:1 AAA</span></div>
+          <div class="swatch-body">
+            <h4 class="swatch-name">Harvest Crimson</h4>
+            <p class="swatch-token">--cf-harvest-now</p>
+            <p class="swatch-why">Marks the active packing month on the harvest calendar and validation errors in the quote form.</p>
+          </div>
+        </article>
+        <article class="swatch">
+          <div class="swatch-chip" style="background:#18231c;color:#ffffff"><span>#18231c</span><span>16.2:1 AAA</span></div>
+          <div class="swatch-body">
+            <h4 class="swatch-name">Charcoal Ink</h4>
+            <p class="swatch-token">--cf-ink / --cf-ink-muted (#4b5b51)</p>
+            <p class="swatch-why">Matches the near-black logo lettering; muted ink stays ≥6.0:1 AA on light grounds.</p>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="panel-title">Typography Pairing &amp; Scale</h3>
+      <div class="type-pair">
+        <div class="panel">
+          <div class="specimen-aa" style="font-family:var(--cf-font-display);font-weight:600">Aa</div>
+          <h4 style="margin:0 0 6px;font:600 20px/1.2 var(--cf-font-display)">Fraunces — Display &amp; Headings</h4>
+          <p style="margin:0;font-size:14px;color:var(--cf-ink-muted)"><strong>Why:</strong> Soft-serif optical character gives Califrut unmistakable agricultural craft and fixes the reference site's illegible decorative script—used for headlines only, never dense body copy.</p>
+        </div>
+        <div class="panel">
+          <div class="specimen-aa" style="font-family:var(--cf-font-sans);font-weight:900">Aa</div>
+          <h4 style="margin:0 0 6px;font:700 20px/1.2 var(--cf-font-sans)">Lato — Body, Tables &amp; UI</h4>
+          <p style="margin:0;font-size:14px;color:var(--cf-ink-muted)"><strong>Why:</strong> Preserves continuity with Califrut's PDF product sheets while providing crisp legibility at 14–16 px for spec tables, forms, and navigation. Paired with <code>IBM Plex Mono</code> for calibers and weights.</p>
+        </div>
+      </div>
+
+      <div class="type-scale-list" style="margin-bottom: var(--cf-space-6);">
+        <div class="type-scale-row">
+          <span style="font:600 var(--cf-text-hero)/1.08 var(--cf-font-display);letter-spacing:-0.02em;color:var(--cf-forest-deep)">Egyptian IQF Frozen Fruit</span>
+          <span class="type-meta">Hero · Fraunces 600 · clamp(34–54px) / 1.08</span>
+        </div>
+        <div class="type-scale-row">
+          <span style="font:600 var(--cf-text-h1)/1.12 var(--cf-font-display);color:var(--cf-forest-deep)">IQF Strawberries</span>
+          <span class="type-meta">H1 · Fraunces 600 · clamp(30–42px) / 1.12</span>
+        </div>
+        <div class="type-scale-row">
+          <span style="font:600 var(--cf-text-h2)/1.18 var(--cf-font-display);color:var(--cf-forest-deep)">Available Forms &amp; Sizes</span>
+          <span class="type-meta">H2 · Fraunces 600 · clamp(24–32px) / 1.18</span>
+        </div>
+        <div class="type-scale-row">
+          <span style="font:400 var(--cf-text-lead)/1.55 var(--cf-font-sans)">Individually quick frozen to maintain shape, colour, and natural characteristics.</span>
+          <span class="type-meta">Lead · Lato 400 · 18px / 1.55</span>
+        </div>
+        <div class="type-scale-row">
+          <span style="font:400 var(--cf-text-body)/1.6 var(--cf-font-sans)">100% strawberries; no added sugar, preservatives or artificial colors.</span>
+          <span class="type-meta">Body · Lato 400 · 16px / 1.6</span>
+        </div>
+        <div class="type-scale-row">
+          <span style="font:700 var(--cf-text-xs)/1.4 var(--cf-font-sans);letter-spacing:0.14em;text-transform:uppercase;color:var(--cf-leaf)">FROZEN FRUITS / PRODUCT 01</span>
+          <span class="type-meta">Eyebrow · Lato 700 · 12px · +0.14em caps</span>
+        </div>
+      </div>
+
+      <div class="tokens-3col">
+        <div class="panel">
+          <h4 class="panel-title">Spacing Scale (4 px Base)</h4>
+          <p style="font-size:13px;color:var(--cf-ink-muted);margin:0 0 14px">Consistent 4/8 px steps keep spec tables compact while giving section bands generous breathing room.</p>
+          <div class="space-row"><span class="space-bar" style="width:8px"></span><span>--cf-space-2 · 8px (tight gap)</span></div>
+          <div class="space-row"><span class="space-bar" style="width:16px"></span><span>--cf-space-4 · 16px (card padding)</span></div>
+          <div class="space-row"><span class="space-bar" style="width:24px"></span><span>--cf-space-5 · 24px (grid gutter)</span></div>
+          <div class="space-row"><span class="space-bar" style="width:48px"></span><span>--cf-space-7 · 48px (mobile section)</span></div>
+          <div class="space-row"><span class="space-bar" style="width:64px"></span><span>--cf-space-8 · 64px (desktop section)</span></div>
+        </div>
+        <div class="panel">
+          <h4 class="panel-title">Border Radius</h4>
+          <p style="font-size:13px;color:var(--cf-ink-muted);margin:0">Crisp 6 px controls feel technical and export-ready; 12–20 px cards soften produce presentation without looking consumer-playful.</p>
+          <div class="radius-row">
+            <div class="radius-box" style="border-radius:var(--cf-radius-sm)">6px<br>controls</div>
+            <div class="radius-box" style="border-radius:var(--cf-radius-md)">12px<br>cards</div>
+            <div class="radius-box" style="border-radius:var(--cf-radius-lg)">20px<br>panels</div>
+            <div class="radius-box" style="border-radius:var(--cf-radius-pill)">999px<br>chips</div>
+          </div>
+        </div>
+        <div class="panel">
+          <h4 class="panel-title">Motion &amp; Reduced Motion</h4>
+          <p style="font-size:13px;color:var(--cf-ink-muted);margin:0">Fast, purposeful transitions (<code>150ms</code> colour/border, <code>240ms</code> subtle 2–3 px lift) with <code>cubic-bezier(0.22, 1, 0.36, 1)</code>. Under <code>prefers-reduced-motion: reduce</code>, all motion collapses to instant state changes.</p>
+          <div class="motion-demo">
+            <button type="button" class="motion-pill">Hover or Focus Me</button>
+            <span style="font:400 12px/1.4 var(--cf-font-mono);color:var(--cf-ink-muted)">150–240ms · ≤3px</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       2. LOGO USAGE & MINIMUM SIZE
+       ====================================================================== -->
+  <section id="logo" class="ds-section ds-section--white">
+    <div class="container">
+      <div class="ds-section-head">
+        <span class="eyebrow">02 · Brand Mark</span>
+        <h2>Logo Usage &amp; Minimum Size</h2>
+        <p>The Califrut logo is fixed. Because the supplied JPEG has a faint off-white ground, we apply <code>filter: contrast(1.06) brightness(1.04); mix-blend-mode: multiply</code> on light surfaces and inside the white badge on dark or photographic backgrounds so no grey rectangle ever appears.</p>
+      </div>
+
+      <div class="logo-grid">
+        <figure class="logo-card" style="margin:0">
+          <div class="logo-stage logo-stage--light">
+            <img class="logo-img-light logo-clean" src="../client-requrement/califrut-logo.jpg" alt="Califrut Quality Food Products logo on white background">
+          </div>
+          <figcaption class="logo-caption">
+            <strong>Light Surface (Primary)</strong>
+            Use directly on <code>#ffffff</code> or <code>#f8f7f3</code> with multiply blending. Maintain clearspace ≥ 12 px on all sides.
+          </figcaption>
+        </figure>
+        <figure class="logo-card" style="margin:0">
+          <div class="logo-stage logo-stage--dark">
+            <div class="logo-badge">
+              <img class="logo-clean" src="../client-requrement/califrut-logo.jpg" alt="Califrut logo inside white crest badge on deep forest background">
+            </div>
+          </div>
+          <figcaption class="logo-caption">
+            <strong>Dark Surface (Footer / Dark Band)</strong>
+            Place inside a <code>#ffffff</code> badge with 10×18 px padding and 14 px radius; multiply blending eliminates the JPEG's faint grey box.
+          </figcaption>
+        </figure>
+        <figure class="logo-card" style="margin:0">
+          <div class="logo-stage logo-stage--photo">
+            <div class="logo-badge">
+              <img class="logo-clean" src="../client-requrement/califrut-logo.jpg" alt="Califrut logo inside white badge over temporary strawberry photography">
+            </div>
+          </div>
+          <figcaption class="logo-caption">
+            <strong>Photography Background</strong>
+            Always use the white badge with subtle shadow over produce photography (temporary PDF strawberry image shown).
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="panel logo-minsize">
+        <div class="minsize-sample">
+          <div class="minsize-frame">
+            <img class="logo-clean" src="../client-requrement/califrut-logo.jpg" alt="Califrut logo at minimum desktop height 48px" style="height:48px;width:auto">
+          </div>
+          <div>
+            <strong>Minimum Desktop Height: 48 px</strong>
+            <div style="font-size:13px;color:var(--cf-ink-muted)">At header sizes (48–56 px), the inner curved tagline is small, so the adjacent brand text lockup carries "Quality Food Products" legibly. Full standalone display: ≥ 88 px.</div>
+          </div>
+        </div>
+        <div class="minsize-sample">
+          <div class="minsize-frame">
+            <img class="logo-clean" src="../client-requrement/califrut-logo.jpg" alt="Califrut logo at minimum mobile height 40px" style="height:40px;width:auto">
+          </div>
+          <div>
+            <strong>Minimum Mobile Height: 40 px</strong>
+            <div style="font-size:13px;color:var(--cf-ink-muted)">Never scale below 40 px. <span class="client-marker">[NEEDS CLIENT: transparent SVG / PNG logo]</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       3. HEADER & MOBILE MENU
+       ====================================================================== -->
+  <section id="header-nav" class="ds-section">
+    <div class="container">
+      <div class="ds-section-head">
+        <span class="eyebrow">03 · Navigation</span>
+        <h2>Header &amp; Mobile Menu</h2>
+        <p>Keeps <code>obaitrading.com</code>'s short menu and persistent contact visibility, fixes its disappearing-menu contrast problem with a solid white bar, and adds a persistent <strong>Request a Quote</strong> CTA (Joseph Flach pattern).</p>
+      </div>
+
+      <div class="site-header-wrap">
+        <div class="utility-bar">
+          <span>Califrut Egypt for Food Industry · Export Desk</span>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+            <span class="client-marker">[NEEDS CLIENT: export email]</span>
+            <span class="client-marker">[NEEDS CLIENT: phone / WhatsApp]</span>
+          </div>
+        </div>
+        <div class="site-header">
+          <a href="#hero-preview" class="brand-lockup">
+            <img class="logo-clean" src="../client-requrement/califrut-logo.jpg" alt="Califrut home">
+            <span class="brand-lockup-text">
+              <span class="brand-lockup-name">Califrut</span>
+              <span class="brand-lockup-tag">Quality Food Products</span>
+            </span>
+          </a>
+          <nav class="site-nav" aria-label="Primary site navigation example">
+            <a href="#product-cards" aria-current="page">Products</a>
+            <a href="#packaging">Packaging</a>
+            <a href="#harvest-calendar">Seasons</a>
+            <a href="#footer">About</a>
+            <a href="#footer">Contact</a>
+          </nav>
+          <div class="header-actions">
+            <a href="#quote-form" class="btn btn--primary btn--sm btn--header-cta">Request a Quote</a>
+            <button type="button" class="menu-toggle" id="demoMenuBtn" aria-expanded="false" aria-controls="demoMobileDrawer">
+              <span aria-hidden="true">☰</span> Menu
+            </button>
+          </div>
+        </div>
+        <div id="demoMobileDrawer" class="mobile-drawer" role="region" aria-label="Mobile menu">
+          <ul>
+            <li><a href="#product-cards">Products (7 Egyptian Frozen Fruits)</a></li>
+            <li><a href="#packaging">Packaging &amp; Private Label</a></li>
+            <li><a href="#harvest-calendar">12-Month Harvest Calendar</a></li>
+            <li><a href="#footer">About Califrut</a></li>
+            <li><a href="#footer">Contact Export Desk</a></li>
+          </ul>
+          <a href="#quote-form" class="btn btn--primary" style="width:100%">Request a Quote</a>
+        </div>
+      </div>
+      <p style="font-size:13px;color:var(--cf-ink-muted);margin-top:10px">Resize below 920 px (or click <strong>Menu</strong> on phone) to test keyboard-accessible drawer toggle and Escape-to-close. The drawer's primary CTA retains 9.7:1 white-on-forest contrast.</p>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       4. BUTTONS
+       ====================================================================== -->
+  <section id="buttons" class="ds-section ds-section--white">
+    <div class="container">
+      <div class="ds-section-head">
+        <span class="eyebrow">04 · Actions</span>
+        <h2>Buttons &amp; Interactive States</h2>
+        <p>One clear primary action per screen (<code>Request a Quote</code>). Every variant below displays Default, Hover, Focus-Visible, Active, and Disabled states on both light and dark surfaces.</p>
+      </div>
+
+      <div class="btn-matrix">
+        <div class="panel">
+          <h3 class="panel-title">Light Surface — Primary &amp; Secondary Full State Matrix</h3>
+          <div class="btn-row" style="margin-bottom:14px">
+            <button type="button" class="btn btn--primary">Primary Default</button>
+            <button type="button" class="btn btn--primary is-hover">Primary Hover</button>
+            <button type="button" class="btn btn--primary is-focus">Primary Focus</button>
+            <button type="button" class="btn btn--primary is-active">Primary Active</button>
+            <button type="button" class="btn btn--primary" disabled>Disabled</button>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn--secondary">Secondary Default</button>
+            <button type="button" class="btn btn--secondary is-hover">Secondary Hover</button>
+            <button type="button" class="btn btn--secondary is-focus">Secondary Focus</button>
+            <button type="button" class="btn btn--secondary is-active">Secondary Active</button>
+            <button type="button" class="btn btn--ghost">Ghost Link →</button>
+            <button type="button" class="btn btn--secondary" disabled>Disabled</button>
+          </div>
+        </div>
+        <div class="btn-dark-bar" style="flex-direction:column;align-items:flex-start;gap:14px">
+          <div class="btn-row">
+            <span style="font:700 12px/1 var(--cf-font-mono);color:var(--cf-ink-on-dark-muted);min-width:110px">DARK LIME:</span>
+            <button type="button" class="btn btn--on-dark">Default</button>
+            <button type="button" class="btn btn--on-dark is-hover">Hover</button>
+            <button type="button" class="btn btn--on-dark is-focus">Focus</button>
+            <button type="button" class="btn btn--on-dark is-active">Active</button>
+            <button type="button" class="btn btn--on-dark" disabled>Disabled</button>
+          </div>
+          <div class="btn-row">
+            <span style="font:700 12px/1 var(--cf-font-mono);color:var(--cf-ink-on-dark-muted);min-width:110px">DARK OUTLINE:</span>
+            <button type="button" class="btn btn--outline-dark">Default</button>
+            <button type="button" class="btn btn--outline-dark is-hover">Hover</button>
+            <button type="button" class="btn btn--outline-dark is-focus">Focus</button>
+            <button type="button" class="btn btn--outline-dark is-active">Active</button>
+            <button type="button" class="btn btn--outline-dark" disabled>Disabled</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       5. PRODUCT CARDS
+       ====================================================================== -->
+  <section id="product-cards" class="ds-section">
+    <div class="container">
+      <div class="ds-section-head">
+        <span class="eyebrow">05 · Catalogue Cards</span>
+        <h2>Product Cards</h2>
+        <p>Seven Egyptian fruits fit in one clean scannable grid—no enterprise filter bloat. Clicking <strong>Quote</strong> pre-selects that exact fruit and its matching default cut in the Quote Form below.</p>
+      </div>
+
+      <div class="product-grid">
+        <article class="product-card">
+          <div class="product-media">
+            <span class="product-badge product-badge--now">Harvest · Dec–May</span>
+            <img src="../client-requrement/temp-strawberry-photo.png" alt="Temporary illustration of IQF Strawberries from product sheet">
+          </div>
+          <div class="product-body">
+            <h3 class="product-title">IQF Strawberries</h3>
+            <ul class="product-meta">
+              <li><strong>Varieties:</strong> Festival, Fortuna, Sensation; other varieties subject to availability.</li>
+              <li><strong>Forms:</strong> 7 cuts — Whole, Halves, Quarters, Slices, Diced, Chunks, Crumble (indicative sizes).</li>
+              <li><strong>Season:</strong> Typically Dec – May; peak Jan – Apr.</li>
+            </ul>
+            <div class="product-foot">
+              <a href="#product-page" class="btn btn--secondary btn--sm">View Strawberry Page</a>
+              <a href="#quote-form" class="btn btn--primary btn--sm" data-preselect="IQF Strawberries">Quote</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card is-hover">
+          <div class="product-media" style="background:#fdf6e6">
+            <span class="product-badge">Hover State · Jul–Oct</span>
+            <svg viewBox="0 0 400 250" width="400" height="250" role="img" aria-label="Illustrative IQF Mango placeholder">
+              <defs><linearGradient id="mg-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc83b"/><stop offset="1" stop-color="#df8612"/></linearGradient></defs>
+              <rect x="115" y="95" width="46" height="46" rx="8" fill="url(#mg-g)"/>
+              <rect x="172" y="78" width="52" height="52" rx="8" fill="url(#mg-g)"/>
+              <rect x="234" y="100" width="48" height="48" rx="8" fill="url(#mg-g)"/>
+              <rect x="148" y="138" width="50" height="50" rx="8" fill="#efa31f"/>
+              <rect x="208" y="136" width="46" height="46" rx="8" fill="#e59316"/>
+            </svg>
+          </div>
+          <div class="product-body">
+            <h3 class="product-title">IQF Mango</h3>
+            <ul class="product-meta">
+              <li><strong>Varieties:</strong> Keitt, Kent, Zebda, Owais, Naomi, Alphonso, Sukari, Tommy Atkins; subject to availability.</li>
+              <li><strong>Forms:</strong> 7 formats — Whole (format subject to confirmation), Halves, Slices, Dices, Chunks, Fingers, Frozen Purée.</li>
+              <li><strong>Season:</strong> Typically Jul – Oct; extended Jun – Nov, depending on variety.</li>
+            </ul>
+            <div class="product-foot">
+              <a href="#product-page" class="btn btn--secondary btn--sm">See Page Pattern</a>
+              <a href="#quote-form" class="btn btn--primary btn--sm" data-preselect="IQF Mango">Quote</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-media" style="background:#f7eaee">
+            <span class="product-badge">Main · Sep–Nov</span>
+            <svg viewBox="0 0 400 250" width="400" height="250" role="img" aria-label="Illustrative IQF Pomegranate Arils placeholder">
+              <g fill="#9e1931">
+                <circle cx="150" cy="130" r="22"/><circle cx="184" cy="112" r="24"/><circle cx="222" cy="118" r="22"/>
+                <circle cx="255" cy="134" r="21"/><circle cx="168" cy="156" r="22"/><circle cx="204" cy="152" r="25"/><circle cx="240" cy="160" r="20"/>
+              </g>
+              <g fill="#d6415c" opacity="0.55">
+                <circle cx="178" cy="106" r="8"/><circle cx="218" cy="112" r="7"/><circle cx="198" cy="144" r="9"/>
+              </g>
+            </svg>
+          </div>
+          <div class="product-body">
+            <h3 class="product-title">IQF Pomegranate Arils</h3>
+            <ul class="product-meta">
+              <li><strong>Varieties:</strong> Wonderful, Egyptian Baladi, Manfalouti; subject to seasonal availability.</li>
+              <li><strong>Grades:</strong> 6 options — Whole, Red, Dark Red, Mixed Color, Soft-Seed, Selected; Calibrated arils: approx. 8–14 mm.</li>
+              <li><strong>Season:</strong> Main Sep – Nov; extended Aug – Dec. Year-round supply subject to stock availability.</li>
+            </ul>
+            <div class="product-foot">
+              <a href="#product-page" class="btn btn--secondary btn--sm">See Page Pattern</a>
+              <a href="#quote-form" class="btn btn--primary btn--sm" data-preselect="IQF Pomegranate Arils">Quote</a>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p style="font-size:13px;color:var(--cf-ink-muted);margin-top:12px">Temporary PDF illustration / vector visuals shown — do not depict actual Califrut stock. <span class="client-marker">[NEEDS CLIENT: real photographs of all 7 products]</span></p>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       6. FORMS & SIZES GRID
+       ====================================================================== -->
+  <section id="cuts-grid" class="ds-section ds-section--white">
+    <div class="container">
+      <div class="ds-section-head">
+        <span class="eyebrow">06 · Forms &amp; Sizes Grid (Blue Diamond Pattern)</span>
+        <h2>Interactive Cuts &amp; Calibers Selector</h2>
+        <p>Click or press Enter/Space on any cut to select it (syncs with the Quote Form below). Shown with all seven real forms from <code>IQF Strawberries - Updated.pdf</code>. Sizes are indicative and may be customized subject to confirmation.</p>
+      </div>
+
+      <div class="cuts-grid" id="cutsSelector" role="group" aria-label="IQF Strawberry available forms and sizes">
+        <button type="button" class="cut-card" aria-pressed="true" data-cut="Whole IQF Strawberries (15-25 / 25-35 / 35-45 mm)">
+          <span class="state-tag">Selected</span>
+          <span class="cut-thumb"><svg width="44" height="44" viewBox="0 0 46 46" aria-hidden="true"><ellipse cx="18" cy="26" rx="10" ry="12" fill="#c72838"/><ellipse cx="30" cy="24" rx="10" ry="12" fill="#ad1c2c"/><path d="M25 11l5 4 5-4" stroke="#337f08" stroke-width="3" fill="none"/></svg></span>
+          <span class="cut-name">Whole IQF Strawberries</span>
+          <span class="cut-size">15–25 mm / 25–35 mm / 35–45 mm; mixed sizes</span>
+        </button>
+        <button type="button" class="cut-card is-hover" aria-pressed="false" data-cut="IQF Strawberry Halves (Half fruit)">
+          <span class="cut-thumb"><svg width="44" height="44" viewBox="0 0 46 46" aria-hidden="true"><path d="M10 29a13 13 0 0 1 26 0z" fill="#c72838"/><path d="M15 29a8 8 0 0 1 16 0z" fill="#f3a6ae"/></svg></span>
+          <span class="cut-name">IQF Strawberry Halves</span>
+          <span class="cut-size">Half fruit · Hover example</span>
+        </button>
+        <button type="button" class="cut-card" aria-pressed="false" data-cut="IQF Strawberry Quarters (Quarter fruit)">
+          <span class="cut-thumb"><svg width="44" height="44" viewBox="0 0 46 46" aria-hidden="true"><path d="M23 24L37 14a16 16 0 0 1-14 24z" fill="#c72838"/><path d="M21 22L10 14a14 14 0 0 0 11 22z" fill="#e05260"/></svg></span>
+          <span class="cut-name">IQF Strawberry Quarters</span>
+          <span class="cut-size">Quarter fruit</span>
+        </button>
+        <button type="button" class="cut-card" aria-pressed="false" data-cut="IQF Strawberry Slices (Indicative 5-10 mm)">
+          <span class="cut-thumb"><svg width="44" height="44" viewBox="0 0 46 46" aria-hidden="true"><ellipse cx="18" cy="24" rx="8" ry="13" fill="#c72838"/><ellipse cx="28" cy="24" rx="8" ry="13" fill="#e05260"/><ellipse cx="28" cy="24" rx="4" ry="7" fill="#f7bfc5"/></svg></span>
+          <span class="cut-name">IQF Strawberry Slices</span>
+          <span class="cut-size">Indicative thickness: 5–10 mm</span>
+        </button>
+        <button type="button" class="cut-card" aria-pressed="false" data-cut="IQF Diced Strawberries (10 x 10 mm)">
+          <span class="cut-thumb"><svg width="44" height="44" viewBox="0 0 46 46" aria-hidden="true"><rect x="11" y="12" width="10" height="10" rx="2" fill="#c72838"/><rect x="25" y="12" width="10" height="10" rx="2" fill="#e05260"/><rect x="11" y="25" width="10" height="10" rx="2" fill="#ad1c2c"/><rect x="25" y="25" width="10" height="10" rx="2" fill="#c72838"/></svg></span>
+          <span class="cut-name">IQF Diced Strawberries</span>
+          <span class="cut-size">10 × 10 mm</span>
+        </button>
+        <button type="button" class="cut-card" aria-pressed="false" data-cut="IQF Strawberry Chunks (Custom size)">
+          <span class="cut-thumb"><svg width="44" height="44" viewBox="0 0 46 46" aria-hidden="true"><polygon points="10,28 16,13 28,15 24,32" fill="#c72838"/><polygon points="24,33 29,18 38,24 34,35" fill="#e05260"/></svg></span>
+          <span class="cut-name">IQF Strawberry Chunks</span>
+          <span class="cut-size">Custom size</span>
+        </button>
+        <button type="button" class="cut-card" aria-pressed="false" data-cut="IQF Strawberry Crumble (Irregular small pieces)">
+          <span class="cut-thumb"><svg width="44" height="44" viewBox="0 0 46 46" aria-hidden="true"><circle cx="15" cy="18" r="4" fill="#c72838"/><circle cx="24" cy="15" r="3.5" fill="#e05260"/><circle cx="31" cy="21" r="4" fill="#ad1c2c"/><circle cx="18" cy="28" r="4" fill="#e05260"/><circle cx="27" cy="29" r="4.5" fill="#c72838"/></svg></span>
+          <span class="cut-name">IQF Strawberry Crumble</span>
+          <span class="cut-size">Irregular small pieces</span>
+        </button>
+      </div>
+      <p id="cutSelectionReadout" aria-live="polite" style="margin-top:14px;font:700 14px/1.4 var(--cf-font-sans);color:var(--cf-forest)">Selected cut: Whole IQF Strawberries (15-25 / 25-35 / 35-45 mm)</p>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       7. SPECIFICATION TABLE
+       ====================================================================== -->
+  <section id="spec-table" class="ds-section">
+    <div class="container">
+      <div class="ds-section-head">
+        <span class="eyebrow">07 · Commercial Specification (Zaad Farms Pattern)</span>
+        <h2>Open Specification Table</h2>
+        <p>Always visible—never hidden in collapsed accordions. Keeps exact qualifiers from Califrut's PDFs and flags unconfirmed technical specs visibly.</p>
+      </div>
+
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <caption class="sr-only">IQF Strawberries commercial specifications</caption>
+          <tbody>
+            <tr><th scope="row">Product</th><td>IQF Strawberries (Individually Quick Frozen)</td></tr>
+            <tr><th scope="row">Country of Origin</th><td>Egypt</td></tr>
+            <tr><th scope="row">Varieties</th><td>Festival, Fortuna, Sensation; other varieties subject to availability.</td></tr>
+            <tr><th scope="row">Ingredients</th><td>100% strawberries; no added sugar, preservatives or artificial colors.</td></tr>
+            <tr><th scope="row">Production Season</th><td>Typically December – May; peak January – April. <span class="client-marker">[NEEDS CLIENT: confirm year-round frozen stock]</span></td></tr>
+            <tr><th scope="row">Available Forms &amp; Sizes</th><td>Whole (15–25 mm / 25–35 mm / 35–45 mm; mixed sizes), Halves, Quarters, Slices (indicative thickness: 5–10 mm), Diced (10 × 10 mm), Chunks (custom size), Crumble. Sizes are indicative and subject to confirmation.</td></tr>
+            <tr><th scope="row">Standard Packaging</th><td>1 kg bags, 2.5 kg bags, 10 kg cartons (food-grade PE inner liner), 25 kg industrial bulk bags, custom packaging. <span class="client-marker">[NEEDS CLIENT: confirm 400 g / 500 g strawberry retail bags]</span></td></tr>
+            <tr><th scope="row">Private Label</th><td>Private label solutions are available upon request.</td></tr>
+            <tr><th scope="row">Storage, Shelf Life &amp; HS Code</th><td><span class="client-marker">[NEEDS CLIENT: storage temperature, shelf life, Brix range &amp; HS code]</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       8. PACKAGING SELECTOR
+       ====================================================================== -->
+  <section id="packaging" class="ds-section ds-section--white">
+    <div class="container">
+      <div class="ds-section-head">
+        <span class="eyebrow">08 · Packaging &amp; Private Label (Scenic Fruit Pattern Extended)</span>
+        <h2>Interactive Packaging Selector</h2>
+        <p>Gives equal visual weight to retail bags, foodservice bags, and industrial export cartons/sacks in metric kilograms. Select any format to inspect details and sync with the quote form.</p>
+      </div>
+
+      <div class="pack-board">
+        <div class="pack-grid" id="packSelector" role="group" aria-label="Select packaging format">
+          <button type="button" class="pack-option" aria-pressed="false" data-pack="1 kg bag" data-desc="Sealed flexible film for retail and foodservice distribution. Available under Califrut or Private Label." data-tier="Retail &amp; Foodservice">
+            <svg width="48" height="62" viewBox="0 0 48 62" aria-hidden="true"><rect x="4" y="4" width="40" height="54" rx="5" fill="#fff" stroke="#1e4d33" stroke-width="2"/><rect x="10" y="14" width="28" height="10" rx="2" fill="#edf3ee"/><circle cx="24" cy="39" r="9" fill="#c72838" opacity=".85"/></svg>
+            <span class="pack-wt">1 kg bag</span>
+            <span class="pack-tier">Retail / FS</span>
+          </button>
+          <button type="button" class="pack-option" aria-pressed="false" data-pack="2.5 kg bag" data-desc="Sealed flexible film designed for foodservice, restaurants, and commercial kitchens." data-tier="Foodservice">
+            <svg width="58" height="74" viewBox="0 0 58 74" aria-hidden="true"><rect x="4" y="4" width="50" height="66" rx="6" fill="#fff" stroke="#1e4d33" stroke-width="2"/><rect x="11" y="16" width="36" height="12" rx="2" fill="#edf3ee"/><circle cx="29" cy="46" r="11" fill="#c72838" opacity=".85"/></svg>
+            <span class="pack-wt">2.5 kg bag</span>
+            <span class="pack-tier">Foodservice</span>
+          </button>
+          <button type="button" class="pack-option" aria-pressed="true" data-pack="10 kg carton" data-desc="Bulk export carton listed across all seven Califrut fruits (food-grade PE inner liner stated for Strawberries; inner liner for other fruits subject to confirmation)." data-tier="Bulk Export">
+            <svg width="86" height="66" viewBox="0 0 86 66" aria-hidden="true"><rect x="4" y="10" width="78" height="52" rx="4" fill="#d9b98b" stroke="#8a683a" stroke-width="2"/><line x1="4" y1="24" x2="82" y2="24" stroke="#8a683a" stroke-width="1.5"/><rect x="24" y="32" width="38" height="18" rx="2" fill="#1e4d33"/></svg>
+            <span class="pack-wt">10 kg carton</span>
+            <span class="pack-tier">Bulk Export</span>
+          </button>
+          <button type="button" class="pack-option" aria-pressed="false" data-pack="25 kg bulk bag / sack" data-desc="Industrial bulk woven PP sack or 20/25 kg bulk carton for food manufacturers and high-volume processors." data-tier="Industrial Bulk">
+            <svg width="68" height="84" viewBox="0 0 68 84" aria-hidden="true"><rect x="6" y="6" width="56" height="72" rx="10" fill="#eef1ef" stroke="#4b5b51" stroke-width="2"/><rect x="14" y="24" width="40" height="16" rx="2" fill="#1e4d33"/></svg>
+            <span class="pack-wt">25 kg sack</span>
+            <span class="pack-tier">Industrial</span>
+          </button>
+          <button type="button" class="pack-option" aria-pressed="false" data-pack="Custom / Private Label" data-desc="Custom pack weights, film artwork, and carton branding tailored to buyer specifications, subject to confirmation." data-tier="Private Label">
+            <svg width="64" height="72" viewBox="0 0 64 72" aria-hidden="true"><rect x="6" y="6" width="52" height="60" rx="8" fill="#fff" stroke="#2c6d07" stroke-width="2" stroke-dasharray="5 4"/><text x="32" y="39" text-anchor="middle" font-size="10" font-weight="700" fill="#1e4d33">YOUR</text><text x="32" y="51" text-anchor="middle" font-size="10" font-weight="700" fill="#1e4d33">BRAND</text></svg>
+            <span class="pack-wt">Private Label</span>
+            <span class="pack-tier">Custom Specs</span>
+          </button>
+        </div>
+
+        <div class="pack-detail" aria-live="polite">
+          <div>
+            <strong id="packDetailTitle" style="font-size:17px;color:var(--cf-forest-deep)">10 kg carton · Bulk Export</strong>
+            <p id="packDetailDesc" style="margin:4px 0 0;font-size:14px;color:var(--cf-ink-muted)">Bulk export carton listed across all seven Califrut fruits (food-grade PE inner liner stated for Strawberries; inner liner for other fruits subject to confirmation).</p>
+          </div>
+          <a href="#quote-form" class="btn btn--primary btn--sm" id="packQuoteLink">Quote 10 kg carton</a>
+        </div>
+        <p style="margin:14px 0 0;font-size:13px;color:var(--cf-ink-muted)">
+          Additional sizes by fruit: Mango lists 400 g, 5 kg, and 20 kg / 25 kg; Guava, Apricot &amp; Figs list 400 g / 500 g, 5 kg, and 20 kg / 25 kg; Peach &amp; Pomegranate Arils list 5 kg and 20 kg / 25 kg.
+          <span class="client-marker">[NEEDS CLIENT: confirm 400 g / 500 g strawberry retail bags &amp; pallet/container loading specs]</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       9. HARVEST CALENDAR (DYNAMIC 12-MONTH SIGNATURE MOMENT)
+       ====================================================================== -->
+  <section id="harvest-calendar" class="ds-section ds-section--tint">
+    <div class="container">
+      <div class="ds-section-head">
+        <span class="eyebrow">09 · Signature Moment (Egyberries Pattern)</span>
+        <h2>12-Month Egyptian Harvest Calendar</h2>
+        <p>Together, Califrut's seven frozen fruits span all twelve months of Egyptian harvest. The active month updates automatically from the visitor's date, every cell pairs colour with text/symbols (<code>PEAK ★</code>, <code>MAIN ●</code>, <code>EXT/SEC ○</code>), and mobile retains the full 12-month shape for easy comparison.</p>
+      </div>
+
+      <div class="calendar-shell">
+        <div class="calendar-top">
+          <div>
+            <h3>What Egypt Harvests &amp; Freezes Across 12 Months</h3>
+            <p>Guava, Pomegranate Arils, Peach, Apricot, and Figs ship year-round from frozen stock subject to availability; bars below show fresh harvest and packing windows.</p>
+          </div>
+          <div class="in-season-pills" id="inSeasonPills" aria-label="Fruits currently in harvest"></div>
+        </div>
+
+        <div class="calendar-toolbar">
+          <div class="filter-group" role="group" aria-label="Filter harvest calendar">
+            <button type="button" class="filter-chip" data-cal-filter="all" aria-pressed="true">All 7 Fruits (12 Months)</button>
+            <button type="button" class="filter-chip" data-cal-filter="now" id="calFilterNowBtn" aria-pressed="false">In Harvest Now</button>
+            <button type="button" class="filter-chip" data-cal-filter="ws" aria-pressed="false">Winter–Spring (Dec–May)</button>
+            <button type="button" class="filter-chip" data-cal-filter="sa" aria-pressed="false">Summer–Autumn (Jun–Nov)</button>
+          </div>
+          <div class="calendar-legend" aria-label="Calendar legend">
+            <span class="legend-item"><i class="legend-dot" style="background:var(--cf-leaf)"></i> Peak (★)</span>
+            <span class="legend-item"><i class="legend-dot" style="background:var(--cf-forest)"></i> Main (●)</span>
+            <span class="legend-item"><i class="legend-dot" style="background:#cbe0cf;border:1px solid #8cb095"></i> Extended / Sec (○)</span>
+            <span class="legend-item"><i class="legend-dot" style="background:#fff;border:2px solid var(--cf-harvest-now)"></i> Current month</span>
+          </div>
+        </div>
+
+        <table class="cal-table-desktop">
+          <caption class="sr-only">12-month Egyptian harvest calendar for Califrut's seven frozen fruits</caption>
+          <thead><tr id="calDesktopHead"></tr></thead>
+          <tbody id="calDesktopBody"></tbody>
+        </table>
+
+        <!-- Fixed 12-month mobile cards -->
+        <div class="cal-mobile-list" id="calMobileBody"></div>
+
+        <div class="cal-foot">
+          <span>
+            <strong>Frozen stock note:</strong> Guava, Pomegranate Arils, Peach, Apricot &amp; Figs state year-round supply subject to stock availability.
+            <span class="client-marker">[NEEDS CLIENT: confirm year-round frozen stock for Strawberries &amp; Mango]</span>
+          </span>
+          <a href="#quote-form" class="btn btn--primary btn--sm" id="calInSeasonCta">Request Offer for In-Season Lots</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       10. QUOTE FORM (RFQ)
+       ====================================================================== -->
+  <section id="quote-form" class="ds-section ds-section--white">
+    <div class="container">
+      <div class="ds-section-head">
+        <span class="eyebrow">10 · RFQ Conversion (Joseph Flach Pattern)</span>
+        <h2>Request a Quote Form</h2>
+        <p>One short, structured export form—no heavy e-commerce cart. Selecting any product syncs its matching default cut, and buyers can optionally add extra fruits for mixed containers. Submit empty to inspect validation error states, or filled to inspect confirmation.</p>
+      </div>
+
+      <div class="rfq-grid">
+        <form class="form-card" id="califrutRfqForm" novalidate>
+          <div class="form-row-2">
+            <div class="field" id="fieldProduct">
+              <label for="rfqProduct">Product *</label>
+              <select id="rfqProduct" name="product" required>
+                <option value="IQF Strawberries">IQF Strawberries</option>
+                <option value="IQF Mango">IQF Mango</option>
+                <option value="Frozen Guava">Frozen Guava</option>
+                <option value="IQF Pomegranate Arils">IQF Pomegranate Arils</option>
+                <option value="IQF Peach">IQF Peach</option>
+                <option value="IQF Apricot">IQF Apricot</option>
+                <option value="Frozen Figs">Frozen Figs</option>
+              </select>
+            </div>
+            <div class="field" id="fieldCut">
+              <label for="rfqCut">Form or Cut *</label>
+              <input id="rfqCut" name="cut" type="text" list="rfqCutSuggestions" value="Whole IQF Strawberries (15-25 / 25-35 / 35-45 mm)" aria-describedby="errCut" required>
+              <datalist id="rfqCutSuggestions"></datalist>
+              <span class="field-err" id="errCut">Please specify the cut or form you need.</span>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="rfqPack">Packaging *</label>
+              <select id="rfqPack" name="packaging" required>
+                <option value="10 kg carton">10 kg bulk export carton</option>
+                <option value="400 g / 500 g bag">400 g / 500 g retail bag (fruit-dependent)</option>
+                <option value="1 kg bag">1 kg retail / foodservice bag</option>
+                <option value="2.5 kg bag">2.5 kg foodservice bag</option>
+                <option value="5 kg bag">5 kg commercial bag</option>
+                <option value="20 kg carton">20 kg industrial bulk carton</option>
+                <option value="25 kg bulk bag / sack">25 kg industrial bulk bag / sack</option>
+                <option value="Custom / Private Label">Custom packaging / Private Label</option>
+              </select>
+              <span class="field-hint">Food-grade PE inner liner is stated for Strawberries; confirm inner liner for other fruits.</span>
+            </div>
+            <div class="field">
+              <label for="rfqQty">Estimated Quantity</label>
+              <select id="rfqQty" name="quantity">
+                <option value="Unsure at this time">Unsure at this time / Requesting trial</option>
+                <option value="1–5 MT">1 – 5 MT</option>
+                <option value="5–15 MT">5 – 15 MT</option>
+                <option value="1 × 20ft reefer">1 × 20ft reefer container</option>
+                <option value="1 × 40ft reefer">1 × 40ft reefer container</option>
+                <option value="Multiple containers / annual">Multiple containers / annual contract</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="margin-bottom: var(--cf-space-4);">
+            <button type="button" class="btn btn--secondary btn--sm" id="addFruitBtn">+ Add another fruit to this quote</button>
+          </div>
+          <div id="extraFruitsContainer"></div>
+
+          <div class="form-row-2">
+            <div class="field" id="fieldCountry">
+              <label for="rfqCountry">Destination Country / Port *</label>
+              <input id="rfqCountry" name="country" type="text" placeholder="e.g. Germany — Hamburg" aria-describedby="errCountry" required>
+              <span class="field-err" id="errCountry">Please enter your destination country or port.</span>
+            </div>
+            <div class="field" id="fieldCompany">
+              <label for="rfqCompany">Company Name *</label>
+              <input id="rfqCompany" name="company" type="text" placeholder="Importer, distributor or manufacturer" aria-describedby="errCompany" required>
+              <span class="field-err" id="errCompany">Please enter your company name.</span>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field" id="fieldName">
+              <label for="rfqName">Your Name *</label>
+              <input id="rfqName" name="name" type="text" placeholder="Full name" aria-describedby="errName" required>
+              <span class="field-err" id="errName">Please enter your name.</span>
+            </div>
+            <div class="field" id="fieldEmail">
+              <label for="rfqEmail">Work Email *</label>
+              <input id="rfqEmail" name="email" type="email" placeholder="buyer@company.com" aria-describedby="errEmail" required>
+              <span class="field-err" id="errEmail">Please enter a valid work email address.</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="rfqNotes">Specifications or Private-Label Notes (Optional)</label>
+            <textarea id="rfqNotes" name="notes" rows="3" placeholder="Target caliber, Brix, palletization, or target delivery window..."></textarea>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+            <button type="submit" class="btn btn--primary">Submit Quote Request</button>
+            <span class="field-hint">Design system preview only: validates locally and does not submit to a server or send email.</span>
+          </div>
+
+          <div id="rfqStatus" class="form-status" role="status" aria-live="polite"></div>
+        </form>
+
+        <aside class="panel">
+          <h3 class="panel-title">What Helps Us Quote Faster</h3>
+          <ul style="margin:0 0 18px;padding-left:18px;display:grid;gap:8px;font-size:14px;color:var(--cf-ink-muted)">
+            <li><strong style="color:var(--cf-ink)">Cut &amp; caliber</strong> (e.g., Whole 15–25 mm or 10 × 10 mm dices)</li>
+            <li><strong style="color:var(--cf-ink)">Pack format</strong> (retail bag, foodservice bag, 10 kg carton, or Private Label)</li>
+            <li><strong style="color:var(--cf-ink)">Destination port</strong> and whether you need CIF or FOB pricing</li>
+          </ul>
+          <div style="border-top:1px solid var(--cf-border);padding-top:16px;font-size:14px;display:grid;gap:8px">
+            <strong>Direct Export Desk</strong>
+            <div><span class="client-marker">[NEEDS CLIENT: export email]</span></div>
+            <div><span class="client-marker">[NEEDS CLIENT: phone &amp; WhatsApp]</span></div>
+            <div><span class="client-marker">[NEEDS CLIENT: response time SLA]</span></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       11. FOOTER
+       ====================================================================== -->
+  <section id="footer" class="ds-section">
+    <div class="container">
+      <div class="ds-section-head">
+        <span class="eyebrow">11 · Footer</span>
+        <h2>Site Footer</h2>
+        <p>Deep canopy ground with the clean white-badge Califrut logo, concise navigation, lime keyboard focus rings, and persistent export contact details.</p>
+      </div>
+
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <div>
+            <div class="logo-badge" style="margin-bottom:16px">
+              <img class="logo-clean" src="../client-requrement/califrut-logo.jpg" alt="Califrut Quality Food Products" style="height:56px;width:auto">
+            </div>
+            <p style="margin:0 0 12px;color:var(--cf-ink-on-dark-muted);font-size:14px;max-width:320px">
+              Califrut Egypt for Food Industry — Egyptian IQF frozen fruit supplier serving international importers, distributors, and food manufacturers.
+            </p>
+            <span class="client-marker">[NEEDS CLIENT: active certifications]</span>
+          </div>
+          <div>
+            <h3>Navigation</h3>
+            <ul>
+              <li><a href="#product-cards">Frozen Fruits (7 Products)</a></li>
+              <li><a href="#packaging">Packaging &amp; Private Label</a></li>
+              <li><a href="#harvest-calendar">Harvest Calendar</a></li>
+              <li><a href="#quote-form">Request a Quote</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Export Contact</h3>
+            <ul style="font-size:14px;color:var(--cf-ink-on-dark-muted)">
+              <li><span class="client-marker">[NEEDS CLIENT: factory / office address]</span></li>
+              <li><span class="client-marker">[NEEDS CLIENT: export email]</span></li>
+              <li><span class="client-marker">[NEEDS CLIENT: phone &amp; WhatsApp]</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 Califrut Egypt for Food Industry. All rights reserved.</span>
+          <span>Quality Food Products · Egypt</span>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       12. HOME PAGE HERO PREVIEW
+       ====================================================================== -->
+  <section id="hero-preview" class="ds-section ds-section--white">
+    <div class="container">
+      <div class="ds-section-head">
+        <span class="eyebrow">12 · Page Preview · Home Hero</span>
+        <h2>Home Page Hero</h2>
+        <p>Preserves the glossy, high-impact produce presence the client liked in <code>obaitrading.com</code>, while keeping typography on a clean deep-forest split panel so headlines stay AAA-readable on both desktop and phone.</p>
+      </div>
+
+      <div class="hero-preview">
+        <div class="hero-scrim">
+          <div class="hero-content">
+            <p class="ds-kicker">Califrut Egypt for Food Industry · Quality Food Products</p>
+            <h2>Egyptian IQF Frozen Fruit, Packed for Global Buyers</h2>
+            <p class="hero-lead">Seven core fruits harvested across all twelve months—strawberries, mango, guava, pomegranate arils, peach, apricot, and figs—supplied in calibrated cuts, bulk export cartons, and private-label packs.</p>
+            <div class="hero-segments" aria-label="Who we serve">
+              <span class="hero-seg">Importers &amp; Distributors</span>
+              <span class="hero-seg">Food Manufacturers</span>
+              <span class="hero-seg">Foodservice &amp; Private Label</span>
+            </div>
+            <div class="btn-row">
+              <a href="#quote-form" class="btn btn--on-dark">Request a Quote</a>
+              <a href="#product-cards" class="btn btn--outline-dark">Explore 7 Frozen Fruits</a>
+            </div>
+          </div>
+        </div>
+        <div class="hero-photo-pane" role="img" aria-label="Temporary frosted strawberry illustration from product sheet"></div>
+      </div>
+      <p style="font-size:13px;color:var(--cf-ink-muted);margin-top:12px">Temporary PDF strawberry illustration shown to prove photo framing on desktop and phone. <span class="client-marker">[NEEDS CLIENT: real high-resolution hero produce photography]</span></p>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       13. COMPLETE PRODUCT PAGE SECTION (REAL STRAWBERRY CONTENT)
+       ====================================================================== -->
+  <section id="product-page" class="ds-section ds-section--tint">
+    <div class="container">
+      <div class="ds-section-head">
+        <span class="eyebrow">13 · Page Preview · Complete Product Detail</span>
+        <h2>Complete Product Page Section — IQF Strawberries</h2>
+        <p>End-to-end product layout using verified facts and qualifiers from <code>IQF Strawberries - Updated.pdf</code>: quick facts, all seven cuts, open commercial specification table, packaging options, and direct quote CTA.</p>
+      </div>
+
+      <article class="product-page-shell">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="#hero-preview">Home</a> <span aria-hidden="true">/</span>
+          <a href="#product-cards">Frozen Fruits</a> <span aria-hidden="true">/</span>
+          <span aria-current="page">IQF Strawberries</span>
+        </nav>
+
+        <div class="pdp-top">
+          <figure class="pdp-visual" style="margin:0">
+            <img src="../client-requrement/temp-strawberry-photo.png" alt="Temporary illustration of IQF Strawberries from client product sheet">
+            <figcaption>Temporary PDF illustration (does not depict actual Califrut stock). <span class="client-marker">[NEEDS CLIENT: real IQF strawberry photography]</span></figcaption>
+          </figure>
+
+          <div>
+            <span class="eyebrow">FROZEN FRUITS / PRODUCT 01</span>
+            <h3 class="pdp-title">IQF Strawberries</h3>
+            <p style="margin:0 0 18px;color:var(--cf-ink-muted)">
+              Premium Egyptian strawberries, carefully selected and harvested at optimal ripeness to preserve their natural red color, sweet flavor and distinctive aroma. Individually quick frozen (IQF) to help maintain their shape, quality and natural characteristics, with pieces that remain individually separated. Offered in a range of cuts and sizes for international markets.
+            </p>
+            <dl class="quick-facts" style="margin-bottom:20px">
+              <div class="quick-fact"><dt>Country of Origin</dt><dd>Egypt</dd></div>
+              <div class="quick-fact"><dt>Varieties</dt><dd>Festival, Fortuna, Sensation; other varieties subject to availability.</dd></div>
+              <div class="quick-fact"><dt>Ingredients</dt><dd>100% strawberries; no added sugar, preservatives or artificial colors.</dd></div>
+              <div class="quick-fact"><dt>Production Season</dt><dd>Typically December – May; peak January – April.</dd></div>
+            </dl>
+            <div class="btn-row">
+              <a href="#quote-form" class="btn btn--primary" data-preselect="IQF Strawberries">Request a Quote for IQF Strawberries</a>
+              <a href="#packaging" class="btn btn--secondary">Packaging &amp; Private Label</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="pdp-subblock">
+          <h3>Available Forms &amp; Sizes</h3>
+          <p style="margin:0 0 16px;color:var(--cf-ink-muted)">Seven product forms. Sizes are indicative and may be customized subject to confirmation.</p>
+          <div class="cuts-grid">
+            <div class="cut-card" style="cursor:default"><span class="cut-name">Whole IQF Strawberries</span><span class="cut-size">15–25 mm / 25–35 mm / 35–45 mm; mixed sizes</span></div>
+            <div class="cut-card" style="cursor:default"><span class="cut-name">IQF Strawberry Halves</span><span class="cut-size">Half fruit</span></div>
+            <div class="cut-card" style="cursor:default"><span class="cut-name">IQF Strawberry Quarters</span><span class="cut-size">Quarter fruit</span></div>
+            <div class="cut-card" style="cursor:default"><span class="cut-name">IQF Strawberry Slices</span><span class="cut-size">Indicative thickness: 5–10 mm</span></div>
+            <div class="cut-card" style="cursor:default"><span class="cut-name">IQF Diced Strawberries</span><span class="cut-size">10 × 10 mm</span></div>
+            <div class="cut-card" style="cursor:default"><span class="cut-name">IQF Strawberry Chunks</span><span class="cut-size">Custom size</span></div>
+            <div class="cut-card" style="cursor:default"><span class="cut-name">IQF Strawberry Crumble</span><span class="cut-size">Irregular small pieces</span></div>
+          </div>
+        </div>
+
+        <div class="pdp-subblock">
+          <h3>Commercial Specifications &amp; Packaging</h3>
+          <p style="margin:0 0 16px;color:var(--cf-ink-muted)">Packaging types and sizes are available according to customer requirements. Private label solutions are available upon request.</p>
+          <div class="spec-table-wrap" style="margin-bottom:20px">
+            <table class="spec-table">
+              <tbody>
+                <tr><th scope="row">1 kg bags</th><td>Retail and foodservice (sealed flexible film)</td></tr>
+                <tr><th scope="row">2.5 kg bags</th><td>Foodservice and commercial use (sealed flexible film)</td></tr>
+                <tr><th scope="row">10 kg cartons</th><td>Bulk export, food-grade PE inner liner</td></tr>
+                <tr><th scope="row">25 kg bags</th><td>Industrial bulk packaging (woven PP sack)</td></tr>
+                <tr><th scope="row">Custom &amp; Private Label</th><td>Customized sizes and private-label solutions available upon request</td></tr>
+                <tr><th scope="row">Optional Retail Sizes</th><td><span class="client-marker">[NEEDS CLIENT: confirm 400 g / 500 g strawberry retail bags from packaging sheet]</span></td></tr>
+                <tr><th scope="row">Storage, Shelf Life, Brix &amp; HS Code</th><td><span class="client-marker">[NEEDS CLIENT: confirm storage temp, shelf life, Brix range &amp; HS code]</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <a href="#quote-form" class="btn btn--primary" data-preselect="IQF Strawberries">Request a Quote for IQF Strawberries</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  (function () {
+    const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const CURRENT_MONTH = new Date().getMonth(); // 0..11 dynamic
+
+    // Exact harvest data from Califrut's 7 updated PDFs:
+    // '' = off, 'P' = Peak, 'M' = Main, 'E' = Extended, 'S' = Secondary
+    const CROPS = [
+      { name: 'IQF Strawberries', summary: 'Dec–May (Peak Jan–Apr)', m: ['P','P','P','P','M','','','','','','','M'] },
+      { name: 'IQF Apricot', summary: 'Apr–Jun', m: ['','','','M','M','M','','','','','',''] },
+      { name: 'IQF Peach', summary: 'May–Jul', m: ['','','','','M','M','M','','','','',''] },
+      { name: 'IQF Mango', summary: 'Jul–Oct (Ext Jun, Nov)', m: ['','','','','','E','M','M','M','M','E',''] },
+      { name: 'Frozen Figs', summary: 'Jul–Sep (Ext Jun, Oct)', m: ['','','','','','E','M','M','M','E','',''] },
+      { name: 'Frozen Guava', summary: 'Main Aug–Nov · Sec Feb–Apr', m: ['','S','S','S','','','','M','M','M','M',''] },
+      { name: 'IQF Pomegranate Arils', summary: 'Main Sep–Nov (Ext Aug, Dec)', m: ['','','','','','','','E','M','M','M','E'] },
+    ];
+
+    const PRODUCT_CUTS = {
+      'IQF Strawberries': [
+        'Whole IQF Strawberries (15-25 / 25-35 / 35-45 mm)',
+        'IQF Strawberry Halves (Half fruit)',
+        'IQF Strawberry Quarters (Quarter fruit)',
+        'IQF Strawberry Slices (Indicative 5-10 mm)',
+        'IQF Diced Strawberries (10 x 10 mm)',
+        'IQF Strawberry Chunks (Custom size)',
+        'IQF Strawberry Crumble (Irregular small pieces)'
+      ],
+      'IQF Mango': [
+        'IQF Mango Dices (10x10 / 15x15 / 20x20 mm)',
+        'IQF Mango Slices (Indicative 4-6 mm)',
+        'IQF Mango Chunks (Indicative 20 x 20 mm)',
+        'IQF Mango Halves (Standard / custom)',
+        'IQF Mango Fingers (Custom)',
+        'Frozen Mango Purée (Smooth consistency)',
+        'Whole Frozen Mango (Subject to confirmation)'
+      ],
+      'Frozen Guava': [
+        'IQF Whole Guava (According to variety)',
+        'IQF Peeled Whole Guava (According to variety)',
+        'IQF Guava Halves (Half fruit)',
+        'IQF Peeled Guava Halves (Half fruit, peeled)',
+        'IQF Guava Quarters (Quarter fruit)',
+        'IQF Guava Slices (Custom thickness)',
+        'IQF Guava Dices (10 / 15 / 20 mm cubes)',
+        'IQF Guava Chunks (Custom sizes)',
+        'Frozen Guava Pulp (Natural pulp consistency)',
+        'Frozen Guava Purée (Smooth, homogeneous)',
+        'Frozen Seedless Guava Pulp'
+      ],
+      'IQF Pomegranate Arils': [
+        'Whole Pomegranate Arils (Intact, separated arils)',
+        'Red Pomegranate Arils (Bright red arils)',
+        'Dark Red Pomegranate Arils (Deep red to burgundy)',
+        'Mixed Color Arils (Mixed natural shades)',
+        'Soft-Seed Pomegranate Arils',
+        'Selected Pomegranate Arils (By color, size & quality)',
+        'Calibrated Arils (Approx. 8-14 mm)'
+      ],
+      'IQF Peach': [
+        'IQF Peach Halves (Pitted 1/2 fruit)',
+        'IQF Peach Quarters (1/4 fruit)',
+        'IQF Peach Slices (Custom thickness)',
+        'IQF Diced Peaches (10x10 / 15x15 mm)',
+        'IQF Peach Chunks / Pieces (Irregular / custom sizes)'
+      ],
+      'IQF Apricot': [
+        'IQF Whole Apricots (Pit status by specification)',
+        'IQF Apricot Halves (Pitted 1/2 fruit)',
+        'IQF Apricot Quarters (1/4 fruit)',
+        'IQF Apricot Slices (Custom thickness)',
+        'IQF Diced Apricots (10x10 / 15x15 mm)',
+        'IQF Apricot Chunks / Cuts (Irregular / custom sizes)'
+      ],
+      'Frozen Figs': [
+        'IQF Whole Figs (Whole fruit, natural skin)',
+        'Frozen Peeled Figs (Whole fruit, skin removed)',
+        'IQF Fig Halves (Fruit cut into halves)',
+        'IQF Fig Quarters (Fruit cut into quarters)',
+        'IQF Fig Slices (Round or lengthwise slices)',
+        'IQF Chopped Figs (Chopped fruit pieces)',
+        'IQF Fig Chunks (Irregular fruit pieces)',
+        'Frozen Fig Pulp (Coarse fruit pulp)',
+        'Frozen Fig Purée (Smooth, homogeneous texture)'
+      ]
+    };
+
+    // 1. Mobile menu toggle + Escape key
+    const menuBtn = document.getElementById('demoMenuBtn');
+    const drawer = document.getElementById('demoMobileDrawer');
+    if (menuBtn && drawer) {
+      const setOpen = (open) => {
+        menuBtn.setAttribute('aria-expanded', String(open));
+        drawer.classList.toggle('is-open', open);
+      };
+      menuBtn.addEventListener('click', () => setOpen(menuBtn.getAttribute('aria-expanded') !== 'true'));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
+          setOpen(false);
+          menuBtn.focus();
+        }
+      });
+    }
+
+    // 2. Render Dynamic 12-Month Harvest Calendar (Desktop + Fixed 12-Month Mobile)
+    const calHead = document.getElementById('calDesktopHead');
+    const calBody = document.getElementById('calDesktopBody');
+    const calMobile = document.getElementById('calMobileBody');
+    const pillsWrap = document.getElementById('inSeasonPills');
+    const nowFilterBtn = document.getElementById('calFilterNowBtn');
+    const calInSeasonCta = document.getElementById('calInSeasonCta');
+
+    const inSeasonNow = CROPS.filter((c) => c.m[CURRENT_MONTH] !== '');
+    if (nowFilterBtn) nowFilterBtn.textContent = `In Harvest Now (${MONTHS[CURRENT_MONTH]})`;
+
+    if (pillsWrap) {
+      pillsWrap.innerHTML = `<span class="season-pill season-pill--lime">Current Month · ${MONTHS[CURRENT_MONTH]}</span>` +
+        inSeasonNow.map((c) => `<span class="season-pill">${c.name}</span>`).join('');
+    }
+
+    if (calHead) {
+      calHead.innerHTML = `<th scope="col">Fruit</th>` +
+        MONTHS.map((m, idx) => `<th scope="col"${idx === CURRENT_MONTH ? ' class="is-current"' : ''}>${m}</th>`).join('');
+    }
+
+    const cellMeta = (code) => {
+      if (code === 'P') return { cls: 'cal-cell--peak', label: 'PEAK', sym: '★', full: 'Peak harvest' };
+      if (code === 'M') return { cls: 'cal-cell--main', label: 'MAIN', sym: '●', full: 'Main harvest' };
+      if (code === 'E') return { cls: 'cal-cell--ext', label: 'EXT', sym: '○', full: 'Extended harvest' };
+      if (code === 'S') return { cls: 'cal-cell--ext', label: 'SEC', sym: '○', full: 'Secondary harvest' };
+      return { cls: 'cal-cell--off', label: '–', sym: '–', full: 'Off harvest' };
+    };
+
+    const getTags = (c) => {
+      const tags = ['all'];
+      if (c.m[CURRENT_MONTH] !== '') tags.push('now');
+      // Winter-Spring: Dec(11), Jan(0)..May(4) -> 5 fruits (excludes Mango & Figs)
+      if ([11, 0, 1, 2, 3, 4].some((i) => c.m[i] !== '')) tags.push('ws');
+      // Summer-Autumn: Jun(5)..Nov(10) -> 6 fruits (excludes Strawberries)
+      if ([5, 6, 7, 8, 9, 10].some((i) => c.m[i] !== '')) tags.push('sa');
+      return tags.join(' ');
+    };
+
+    if (calBody && calMobile) {
+      calBody.innerHTML = CROPS.map((c) => {
+        const tds = c.m.map((code, idx) => {
+          const meta = cellMeta(code);
+          const nowCls = idx === CURRENT_MONTH ? ' cal-cell--now' : '';
+          const srText = `${MONTHS[idx]}: ${meta.full}${idx === CURRENT_MONTH ? ' (Current month)' : ''}`;
+          return `<td><span class="cal-cell ${meta.cls}${nowCls}"><span aria-hidden="true">${meta.label}</span><span class="sr-only">${srText}</span></span></td>`;
+        }).join('');
+        return `<tr data-tags="${getTags(c)}"><th scope="row">${c.name}</th>${tds}</tr>`;
+      }).join('');
+
+      calMobile.innerHTML = CROPS.map((c) => {
+        const chips = c.m.map((code, idx) => {
+          const meta = cellMeta(code);
+          const nowCls = idx === CURRENT_MONTH ? ' cal-cell--now' : '';
+          const srText = `${MONTHS[idx]}: ${meta.full}${idx === CURRENT_MONTH ? ' (Current month)' : ''}`;
+          return `<span class="cal-m-chip ${meta.cls}${nowCls}"><span aria-hidden="true">${MONTHS[idx]}</span><small aria-hidden="true">${meta.sym}</small><span class="sr-only">${srText}</span></span>`;
+        }).join('');
+        const isNow = c.m[CURRENT_MONTH] !== '';
+        return `<div class="cal-mobile-card" data-tags="${getTags(c)}">
+          <div class="cal-mobile-head">
+            <strong>${c.name}</strong>
+            <span style="font-size:12px;font-weight:700;color:${isNow ? 'var(--cf-harvest-now)' : 'var(--cf-ink-muted)'}">${c.summary}</span>
+          </div>
+          <div class="cal-mobile-months">${chips}</div>
+        </div>`;
+      }).join('');
+    }
+
+    // Calendar filters
+    const calChips = document.querySelectorAll('[data-cal-filter]');
+    calChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        calChips.forEach((c) => c.setAttribute('aria-pressed', 'false'));
+        chip.setAttribute('aria-pressed', 'true');
+        const f = chip.dataset.calFilter;
+        document.querySelectorAll('#calDesktopBody tr, #calMobileBody .cal-mobile-card').forEach((el) => {
+          el.classList.toggle('is-hidden', !(el.dataset.tags || '').split(' ').includes(f));
+        });
+      });
+    });
+
+    // 3. Sync product -> matching cut defaults & suggestions
+    const rfqProduct = document.getElementById('rfqProduct');
+    const rfqCut = document.getElementById('rfqCut');
+    const rfqCutList = document.getElementById('rfqCutSuggestions');
+    const rfqPack = document.getElementById('rfqPack');
+
+    const syncCutsForProduct = (productName) => {
+      const list = PRODUCT_CUTS[productName] || [];
+      if (rfqCutList) {
+        rfqCutList.innerHTML = list.map((item) => `<option value="${item}"></option>`).join('');
+      }
+      if (rfqCut && list.length > 0) {
+        rfqCut.value = list[0];
+        rfqCut.setAttribute('aria-invalid', 'false');
+        const fieldCut = document.getElementById('fieldCut');
+        if (fieldCut) fieldCut.classList.remove('field--error');
+      }
+    };
+
+    if (rfqProduct) {
+      syncCutsForProduct(rfqProduct.value);
+      rfqProduct.addEventListener('change', () => syncCutsForProduct(rfqProduct.value));
+    }
+
+    // Calendar in-season CTA pre-selects current in-season fruit
+    if (calInSeasonCta && inSeasonNow.length > 0) {
+      calInSeasonCta.addEventListener('click', () => {
+        if (rfqProduct) {
+          rfqProduct.value = inSeasonNow[0].name;
+          syncCutsForProduct(inSeasonNow[0].name);
+        }
+      });
+    }
+
+    // Product card "Quote" links pre-select exact product AND its cut
+    document.querySelectorAll('[data-preselect]').forEach((link) => {
+      link.addEventListener('click', () => {
+        const prod = link.dataset.preselect;
+        if (rfqProduct && prod) {
+          rfqProduct.value = prod;
+          syncCutsForProduct(prod);
+        }
+      });
+    });
+
+    // 4. Cuts & Sizes selector -> syncs with RFQ product (Strawberries) & cut
+    const cuts = document.querySelectorAll('#cutsSelector .cut-card');
+    const cutReadout = document.getElementById('cutSelectionReadout');
+    cuts.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        cuts.forEach((b) => {
+          b.setAttribute('aria-pressed', 'false');
+          const tag = b.querySelector('.state-tag');
+          if (tag) tag.remove();
+        });
+        btn.setAttribute('aria-pressed', 'true');
+        const badge = document.createElement('span');
+        badge.className = 'state-tag';
+        badge.textContent = 'Selected';
+        btn.prepend(badge);
+        const val = btn.dataset.cut || '';
+        if (cutReadout) cutReadout.textContent = 'Selected cut: ' + val;
+        if (rfqProduct) {
+          rfqProduct.value = 'IQF Strawberries';
+          syncCutsForProduct('IQF Strawberries');
+        }
+        if (rfqCut) rfqCut.value = val;
+      });
+    });
+
+    // 5. Packaging selector -> updates detail panel & RFQ packaging select
+    const packs = document.querySelectorAll('#packSelector .pack-option');
+    const packTitle = document.getElementById('packDetailTitle');
+    const packDesc = document.getElementById('packDetailDesc');
+    const packLink = document.getElementById('packQuoteLink');
+    packs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        packs.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+        btn.setAttribute('aria-pressed', 'true');
+        const name = btn.dataset.pack || '';
+        const tier = btn.dataset.tier || '';
+        const desc = btn.dataset.desc || '';
+        if (packTitle) packTitle.textContent = name + ' · ' + tier;
+        if (packDesc) packDesc.textContent = desc;
+        if (packLink) packLink.textContent = 'Quote ' + name;
+        if (rfqPack) {
+          for (const opt of rfqPack.options) {
+            if (opt.value === name) { rfqPack.value = name; break; }
+          }
+        }
+      });
+    });
+
+    // 6. Optional multi-fruit addition inside single RFQ form (with proper name attrs)
+    const addBtn = document.getElementById('addFruitBtn');
+    const extraWrap = document.getElementById('extraFruitsContainer');
+    let extraCount = 0;
+    if (addBtn && extraWrap) {
+      addBtn.addEventListener('click', () => {
+        extraCount += 1;
+        const row = document.createElement('div');
+        row.className = 'extra-fruit-row';
+        row.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <strong style="font-size:14px;color:var(--cf-forest-deep)">Additional Fruit #${extraCount}</strong>
+            <button type="button" class="btn btn--ghost btn--sm" data-remove-row>Remove</button>
+          </div>
+          <div class="form-row-2">
+            <div class="field" style="margin-bottom:0">
+              <label for="extraProd${extraCount}">Product</label>
+              <select id="extraProd${extraCount}" name="extra_product[]">
+                <option>IQF Mango</option><option>Frozen Guava</option><option>IQF Pomegranate Arils</option>
+                <option>IQF Peach</option><option>IQF Apricot</option><option>Frozen Figs</option><option>IQF Strawberries</option>
+              </select>
+            </div>
+            <div class="field" style="margin-bottom:0">
+              <label for="extraCut${extraCount}">Cut / Packaging</label>
+              <input id="extraCut${extraCount}" name="extra_cut[]" type="text" placeholder="e.g. 15×15 mm dices, 10 kg cartons">
+            </div>
+          </div>`;
+        row.querySelector('[data-remove-row]').addEventListener('click', () => row.remove());
+        extraWrap.appendChild(row);
+      });
+    }
+
+    // 7. RFQ form validation (including Cut, ARIA, and extra fruits in summary)
+    const form = document.getElementById('califrutRfqForm');
+    const status = document.getElementById('rfqStatus');
+    if (form && status) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const checks = [
+          { wrap: 'fieldCut', el: 'rfqCut', ok: (v) => v.trim().length > 1 },
+          { wrap: 'fieldCountry', el: 'rfqCountry', ok: (v) => v.trim().length > 1 },
+          { wrap: 'fieldCompany', el: 'rfqCompany', ok: (v) => v.trim().length > 1 },
+          { wrap: 'fieldName', el: 'rfqName', ok: (v) => v.trim().length > 1 },
+          { wrap: 'fieldEmail', el: 'rfqEmail', ok: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) },
+        ];
+        let firstBad = null;
+        checks.forEach(({ wrap, el, ok }) => {
+          const w = document.getElementById(wrap);
+          const input = document.getElementById(el);
+          const valid = ok(input.value);
+          w.classList.toggle('field--error', !valid);
+          input.setAttribute('aria-invalid', String(!valid));
+          if (!valid && !firstBad) firstBad = input;
+        });
+        status.className = 'form-status';
+        if (firstBad) {
+          status.classList.add('is-error');
+          status.textContent = 'Please complete the highlighted required fields before submitting your quote request.';
+          firstBad.focus();
+        } else {
+          const extras = Array.from(form.querySelectorAll('.extra-fruit-row')).map((row) => {
+            const p = row.querySelector('select[name="extra_product[]"]')?.value || '';
+            const c = row.querySelector('input[name="extra_cut[]"]')?.value.trim() || '';
+            return c ? `${p} (${c})` : p;
+          }).filter(Boolean);
+          const extraNote = extras.length ? ` (+ ${extras.join(', ')})` : '';
+          status.classList.add('is-success');
+          status.textContent = `Preview validation passed: ${rfqProduct.value} (${rfqCut.value}) · ${rfqPack.value}${extraNote}. No server submission or email was sent.`;
+        }
+      });
+    }
+  })();
+</script>
+</body>
+</html>
