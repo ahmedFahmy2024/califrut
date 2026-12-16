@@ -1,0 +1,39 @@
+# Ignore everything, then allow only our own files.
+# WordPress core, wp-config.php, uploads, bundled themes and other plugins stay out.
+/*
+
+!/.gitignore
+!/README.md
+!/COUNCIL-PROMPT.md
+!/design/
+!/taste/
+
+# Our theme and plugins: wp-content/themes/califrut*, wp-content/plugins/califrut*
+!/wp-content/
+/wp-content/*
+!/wp-content/themes/
+/wp-content/themes/*
+!/wp-content/themes/califrut*/
+!/wp-content/plugins/
+/wp-content/plugins/*
+!/wp-content/plugins/califrut*/
+
+# Client files (client-requrement/) are ignored by the first rule: keep them private.
+
+# Screenshots of reference sites, kept for comparison only
+/taste/**/source.*
+
+# Dependencies, secrets, logs and system files
+node_modules/
+vendor/
+.env
+.env.*
+!.env.example
+*.log
+*.sql
+*.zip
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
